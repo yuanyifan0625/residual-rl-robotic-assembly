@@ -1,0 +1,8 @@
+# Phase 14A changes the episode boundary, not the reward.
+reward:
+  first_success_bonus: 0.0
+termination:
+  on_success: true
+  evaluation_error_mm: [5, 7]
+background_evaluation: true
+arm: A

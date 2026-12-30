@@ -1,0 +1,55 @@
+{
+  "fps": 20,
+  "pause_frames": 30,
+  "clips": [
+    {
+      "angle": -55,
+      "file": "angle_neg55.mp4",
+      "frames": 100,
+      "sha256": "e407532027b996d87746ede351917825d16d6daec38eef4df106649bce0ca107"
+    },
+    {
+      "angle": -45,
+      "file": "angle_neg45.mp4",
+      "frames": 100,
+      "sha256": "73b9a51e3b4b8f41d39f15fc2c0de9a9ebe567b1ccb493d170691dd4ff43a2b3"
+    },
+    {
+      "angle": -30,
+      "file": "angle_neg30.mp4",
+      "frames": 100,
+      "sha256": "f3c07cfb49461f44b32f05c9ee0e8100982fa3082b38233890b3019c763d4c20"
+    },
+    {
+      "angle": 0,
+      "file": "angle_000.mp4",
+      "frames": 100,
+      "sha256": "1838291f32fe84c3832f9ccd38effb5018eb473dd333aa4f83b8543c8af668b3"
+    },
+    {
+      "angle": 30,
+      "file": "angle_pos30.mp4",
+      "frames": 100,
+      "sha256": "734d414ff66e957cc2bdbb5edbe94e4e376c052c648bc650af5c20afee488e52"
+    },
+    {
+      "angle": 45,
+      "file": "angle_pos45.mp4",
+      "frames": 100,
+      "sha256": "ad95ce51869d5b22ad4025b8c22942e0ed9f7672e591d179faf9711b810cd2a5"
+    },
+    {
+      "angle": 55,
+      "file": "angle_pos55.mp4",
+      "frames": 100,
+      "sha256": "d36de4ad37e336000122836fca839015303f9e8c6adbc9363b8efc9a27ecc94b"
+    }
+  ],
+  "source": "bcad46a2aee1923f4f2ca029101767f11d5bf7a0aecb9aaf5a824048e1a1cb91",
+  "mujoco": "3.3.7",
+  "overview": {
+    "file": "overview.mp4",
+    "frames": 910,
+    "sha256": "380917291314564cf44f8f31c3876c7ef9f48f1878b89fc7a52697f35d42c74c"
+  }
+}

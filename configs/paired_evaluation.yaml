@@ -1,0 +1,29 @@
+# A · Evan's paired robustness check. No training, checkpoint selection or early exit.
+# Compare the two fixed Seed 3 Best actors on the same physical starts. Neither split
+# is blind. More 5 mm completions in BOTH splits would support a local advantage for A.
+# Keep 96–100 hold and the 7 mm sensitivity check separate. Do not pool or reselect.
+# Source: the archived Phase 14 comparison, 20261230T022019725111Z, and each best.pt.
+models:
+  p9:  # Phase 9, slot 6
+    run: runs/phase9/seed-3/lr-0.0005/20261226T063424850703Z
+    step: 194000
+    sha256: 511b2295010d9e67d2e5ca99667f50747ec69da80d35d0f29aa4dc9e9dd414bc
+    config_sha: 589609b624959b4ee625632d4bc9268e4d087a6d97329b964729f23ea1732999
+    eval_sha: 7d440e072bb9762ad0607b09fde53b54be6421dd5f0e9eea9084f581c025dd2c
+    receipt_sha: 26aafd435c3422b9028c4679f4494efe19a2a4ee4b082b0dce8f878347f3875d
+  A:  # Phase 14A
+    run: runs/phase14/A/training/20261229T112232974359Z
+    step: 475000
+    sha256: 84f582dfdc36623f567a675e082737c1d7b56acb1c65c6e2472c3270b0e610ea
+    config_sha: 67e4ee00a938d4fb0a9f0d04180a71e61b94a5f8ed52ad725bd68340eca88b19
+    eval_sha: 0277a074e1338481547f8336ead78c04d2be6900a607c4ee11920895901fb289
+    receipt_sha: f0684a2008ea97c5a22e2a5aabd677052ac4954aaa30cfab08a4a9c019c350a3
+
+# A · Use the existing nominal bearings. Vary preparation X only, within 1 mm
+# (one third of the nominal clearance on one side) to probe local sensitivity.
+# PCG64([eval_seed, angle_deg + 90]), one uniform draw per pair. Never redraw.
+# Actual starts can differ from targets. Stop on a rejected or unmatched start.
+seen: [-55, -45, -30, 0, 30, 45, 55]
+interpolation: [-50, -40, -15, 15, 40, 50]
+eval_seeds: [1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009, 1010]
+x_jitter_mm: 1.0

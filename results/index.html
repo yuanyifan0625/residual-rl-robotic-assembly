@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sawyer 積木插入 | 研究成果</title>
+<style>:root{--navy:#10283d;--ink:#152f45;--text:#506375;--line:#d7e2e8;--teal:#006b65;--paper:#fff;--wash:#f1f5f7}
+*{box-sizing:border-box}
+html{scroll-padding-top:12px}
+body{margin:0;background:var(--wash);color:var(--ink);font:16px/1.6 system-ui,"Noto Sans TC",sans-serif;font-variant-numeric:tabular-nums}
+.wrap{width:min(1160px,94%);margin:auto}
+.bar,.row,.hero,nav{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.row,.hero{justify-content:space-between}
+header{background:var(--navy);color:white}
+header .bar{padding:16px 0;justify-content:space-between;font-size:14px;letter-spacing:.06em}
+header span{color:#70d9ca;margin:0 7px}
+nav{gap:24px}nav a{color:#e0f3f5;text-decoration:none}
+nav a:hover{text-decoration:underline}
+.hero{padding:34px 2px 28px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(26px,3.6vw,42px);line-height:1.35;letter-spacing:.01em;margin:6px 0}
+h2{font-size:clamp(20px,2vw,25px);letter-spacing:.015em}
+h3{font-size:18px}
+p,.note,small,dt,footer,label,.stamp{color:var(--text)}
+.kicker,.stamp{letter-spacing:.09em;font-size:13px;font-weight:700}
+.stamp{text-align:right;line-height:2}
+.kicker,em,.link,details summary,.downloads a{color:var(--teal)}
+em{font-style:normal;margin-left:8px}
+section{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:20px}
+section p{margin:10px 0}
+.note{font-size:14px}
+section p:last-child{margin-bottom:0}
+a,button,select{touch-action:manipulation}
+a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #189ac7;outline-offset:3px}
+button,select,.downloads a{font:inherit;font-size:14px;font-weight:600;border:1px solid #c3d2dc;border-radius:8px;color:var(--ink);background:#fff;padding:8px 15px;cursor:pointer;min-height:40px}
+label{font-size:14px}
+select{padding-right:5px;margin-left:4px}
+button:hover,.downloads a:hover{border-color:var(--teal)}
+button[aria-pressed=true]{color:white;background:var(--teal);border-color:var(--teal)}
+.link,.downloads a{font-size:14px;text-underline-offset:4px}
+.spacer{flex:1}.controls{gap:6px}
+#clips{margin:14px 0}
+video,img{display:block;width:100%;height:auto}
+video{background:var(--navy);border-radius:10px;aspect-ratio:1920/592}
+.columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0 6px}
+.pd{--color:#a5480d;--tint:#fbe4d1}
+.p9{--color:#006d63;--tint:#ceeae5}
+.A{--color:#5142ad;--tint:#e6e2fc}
+article{border:1px solid var(--line);border-top:4px solid var(--color);border-radius:10px;padding:14px 18px}
+article b,article strong,th[class]{color:var(--color)}
+strong{font-size:32px;line-height:1.05;letter-spacing:-.02em;margin-right:6px}
+dl{display:grid;grid-template-columns:auto auto;margin:12px 0 0;gap:5px;font-size:14px}
+dd{margin:0;text-align:right;font-weight:650}
+#outcome article{border:0;border-radius:0;padding:0 6px}
+#outcome p{font-size:14px;margin:4px 0}
+#outcome p span{white-space:nowrap}
+#outcome p span+span:before{content:" · ";padding:0 4px}
+.metrics{margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
+.contrast{background:#f2f7f8;margin-top:16px;padding:14px 18px;border-radius:8px}
+.contrast p{font-size:14px;margin:5px 0}
+.contrast b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:12px 0 6px;text-align:right;font-size:15px}
+thead{background:#f3f6f8}
+th,td{padding:10px 14px;border-bottom:1px solid var(--line)}
+th:first-child{text-align:left}
+#grid td{width:29%;position:relative;font-weight:600}
+#grid td span{position:absolute;left:2%;top:24%;height:52%;border-radius:3px;background:var(--tint)}
+td b{position:relative;font-weight:600}
+details{border-top:1px solid var(--line);padding-top:12px;margin-top:18px;font-size:14px}
+summary{cursor:pointer;font-weight:650}
+.notice{padding:14px 20px;margin-bottom:18px;border-left:4px solid var(--teal);background:white}
+footer{font-size:13px;text-align:center;padding:8px 0 28px}
+@media(max-width:860px){
+.stamp{display:none}.hero{padding:20px 0}section{padding:16px}.scores{grid-template-columns:1fr}
+.scores article{display:grid;grid-template-columns:1fr 1.8fr;gap:4px 12px;padding:12px}
+.scores .row{align-content:center;gap:3px;justify-content:start;flex-direction:column;align-items:flex-start}
+.scores dl{grid-column:2;grid-row:1/3;margin:0}.scores p{grid-column:1;grid-row:2;margin:0;font-size:13px}strong{display:block;font-size:26px}
+#outcome{gap:6px}#outcome p,#outcome b{font-size:13px}#outcome article{padding:0}
+nav{gap:14px}header .bar{font-size:12px}
+}
+@media(max-width:560px){
+body{font-size:14px}section{padding:12px;border-radius:10px}.hero{padding:18px 2px}
+.controls{gap:4px}button,.downloads a,select{padding:6px 9px;font-size:13px}
+th,td{padding:8px 3px;font-size:12px}dl{font-size:12px}label,.note{font-size:13px}
+#clips button{flex:1;padding:4px}#clips .spacer{display:none}#clips label{width:100%;text-align:right;margin-top:4px}
+video{border-radius:4px}#outcome .row{display:block}#outcome .row small{display:block}
+#outcome p span{display:block}#outcome p span+span:before{content:none}
+.scores article{gap:3px 5px;padding:10px}.columns{gap:8px}nav{gap:11px}
+}</style>
+</head>
+<body>
+<header><div class="wrap bar"><b>EVAN YUAN <span>/</span> ROBOTICS</b>
+<nav><a href="#demo">七角影片</a><a href="#compare">實驗比較</a>
+<a href="#training">訓練歷程</a><a href="#data">資料</a></nav></div></header>
+<main class="wrap">
+<div class="hero"><div><p class="kicker">SAWYER &nbsp; / &nbsp; 研究成果</p>
+<h1>同一起點，三種控制策略</h1>
+<p>固定 PD 帶動機械臂，TD3 學習三軸位置補償。觀察插入精度、側塊受力與完成後的保持。</p></div>
+<div class="stamp">MuJoCo &nbsp;×&nbsp; robosuite<br>20 Hz &nbsp;·&nbsp; 100 拍 &nbsp;·&nbsp; 5 s</div></div>
+
+
+<section id="demo" aria-label="同視角影片">
+<div class="row"><h2>零擾動起點 <em id="angle">+55°</em></h2>
+<a class="link" href="videos/overview.mp4">觀看七角總覽 ↗</a></div>
+<div id="clips" class="bar controls" role="group" aria-label="選擇零擾動起點">
+<button type="button" data-angle="-55" aria-pressed="false">-55°</button><button type="button" data-angle="-45" aria-pressed="false">-45°</button><button type="button" data-angle="-30" aria-pressed="false">-30°</button><button type="button" data-angle="0" aria-pressed="false">0°</button><button type="button" data-angle="30" aria-pressed="false">+30°</button><button type="button" data-angle="45" aria-pressed="false">+45°</button><button type="button" data-angle="55" aria-pressed="true">+55°</button>
+<span class="spacer"></span><label>播放速度 <select id="speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option selected value="1">1×</option></select></label></div>
+<video id="player" controls playsinline muted preload="auto" poster="comparison.png" src="videos/angle_pos55.mp4" aria-label="左 PD，中 Phase 9，右 Phase 14A">
+<a href="videos/overview.mp4">下載三方對照影片</a></video>
+<div id="outcome" class="columns" aria-live="polite"></div>
+<p class="note">封面為 +55° 末拍。影片顯示當拍側塊峰力，上列為末拍誤差與整回合峰力。七角影片採零擾動，另列於配對統計之外。</p>
+</section>
+
+<section id="compare"><div class="row"><h2>從完成率看插入品質</h2>
+<div id="splits" class="bar controls" role="group" aria-label="驗證分區">
+<button data-split="seen" aria-pressed="true">已見角度</button><button data-split="interpolation" aria-pressed="false">內插角度</button><button data-split="nominal" aria-pressed="false">零擾動展示</button></div>
+</div>
+
+<div data-group="seen" >
+<p class="note">七個訓練角度，各十次起點 X 擾動。三方共用 70 個物理初態，分母按策略分開計算。</p>
+<div class="columns scores">
+<article class="pd">
+<div class="row"><b>PD only</b><small>純回授</small></div>
+<p><strong>30/70</strong> 首次完成</p>
+<dl>
+<dt>末五拍保持</dt><dd>30/70</dd>
+<dt>平均末拍誤差</dt><dd>11.65 mm</dd>
+<dt>平均峰力</dt><dd>14.49 N</dd>
+<dt>平均衝量</dt><dd>26.1957 N·s</dd>
+<dt>曾受載</dt><dd>60/70</dd>
+<dt>完成者平均確認時間</dt><dd>1.35 s</dd>
+</dl></article><article class="p9">
+<div class="row"><b>Phase 9</b><small>194,000 步</small></div>
+<p><strong>70/70</strong> 首次完成</p>
+<dl>
+<dt>末五拍保持</dt><dd>70/70</dd>
+<dt>平均末拍誤差</dt><dd>1.81 mm</dd>
+<dt>平均峰力</dt><dd>1.27 N</dd>
+<dt>平均衝量</dt><dd>0.0093 N·s</dd>
+<dt>曾受載</dt><dd>50/70</dd>
+<dt>完成者平均確認時間</dt><dd>1.66 s</dd>
+</dl></article><article class="A">
+<div class="row"><b>Phase 14A</b><small>475,000 步</small></div>
+<p><strong>70/70</strong> 首次完成</p>
+<dl>
+<dt>末五拍保持</dt><dd>70/70</dd>
+<dt>平均末拍誤差</dt><dd>3.26 mm</dd>
+<dt>平均峰力</dt><dd>0.13 N</dd>
+<dt>平均衝量</dt><dd>0.0105 N·s</dd>
+<dt>曾受載</dt><dd>30/70</dd>
+<dt>完成者平均確認時間</dt><dd>1.70 s</dd>
+</dl></article>
+</div>
+
+<div class="contrast">
+<h3>補償在哪些起點有幫助？</h3>
+
+<p><b>PD 未完成的 40 個起點</b>　Phase 9 完成 40 個，14A 完成 40 個。末拍誤差、峰力與衝量同時低於 PD 的分別有 40、40 個。</p>
+
+
+<p><b>PD 已完成的 30 個起點</b>　末拍比 PD 更準的起點，Phase 9 有 0 個，14A 有 0 個。</p>
+
+<p class="note">這是依 PD 結果事後分組的同起點比較。不能用來預測新起點是否需要補償。</p>
+</div>
+</div>
+<div data-group="interpolation" hidden>
+<p class="note">六個曾用過的內插角度，各十次起點 X 擾動。三方共用 60 個物理初態，分母按策略分開計算。</p>
+<div class="columns scores">
+<article class="pd">
+<div class="row"><b>PD only</b><small>純回授</small></div>
+<p><strong>23/60</strong> 首次完成</p>
+<dl>
+<dt>末五拍保持</dt><dd>23/60</dd>
+<dt>平均末拍誤差</dt><dd>11.23 mm</dd>
+<dt>平均峰力</dt><dd>12.53 N</dd>
+<dt>平均衝量</dt><dd>27.7540 N·s</dd>
+<dt>曾受載</dt><dd>40/60</dd>
+<dt>完成者平均確認時間</dt><dd>1.33 s</dd>
+</dl></article><article class="p9">
+<div class="row"><b>Phase 9</b><small>194,000 步</small></div>
+<p><strong>60/60</strong> 首次完成</p>
+<dl>
+<dt>末五拍保持</dt><dd>60/60</dd>
+<dt>平均末拍誤差</dt><dd>1.90 mm</dd>
+<dt>平均峰力</dt><dd>0.27 N</dd>
+<dt>平均衝量</dt><dd>0.0062 N·s</dd>
+<dt>曾受載</dt><dd>30/60</dd>
+<dt>完成者平均確認時間</dt><dd>1.60 s</dd>
+</dl></article><article class="A">
+<div class="row"><b>Phase 14A</b><small>475,000 步</small></div>
+<p><strong>60/60</strong> 首次完成</p>
+<dl>
+<dt>末五拍保持</dt><dd>60/60</dd>
+<dt>平均末拍誤差</dt><dd>3.21 mm</dd>
+<dt>平均峰力</dt><dd>0.13 N</dd>
+<dt>平均衝量</dt><dd>0.0114 N·s</dd>
+<dt>曾受載</dt><dd>20/60</dd>
+<dt>完成者平均確認時間</dt><dd>1.64 s</dd>
+</dl></article>
+</div>
+
+<div class="contrast">
+<h3>補償在哪些起點有幫助？</h3>
+
+<p><b>PD 未完成的 37 個起點</b>　Phase 9 完成 37 個，14A 完成 37 個。末拍誤差、峰力與衝量同時低於 PD 的分別有 37、37 個。</p>
+
+
+<p><b>PD 已完成的 23 個起點</b>　末拍比 PD 更準的起點，Phase 9 有 0 個，14A 有 0 個。</p>
+
+<p class="note">這是依 PD 結果事後分組的同起點比較。不能用來預測新起點是否需要補償。</p>
+</div>
+</div>
+<div data-group="nominal" hidden>
+<p class="note">七個訓練角度，各一次原始起點。三方共用 7 個物理初態，分母按策略分開計算。</p>
+<div class="columns scores">
+<article class="pd">
+<div class="row"><b>PD only</b><small>純回授</small></div>
+<p><strong>3/7</strong> 首次完成</p>
+<dl>
+<dt>末五拍保持</dt><dd>3/7</dd>
+<dt>平均末拍誤差</dt><dd>11.70 mm</dd>
+<dt>平均峰力</dt><dd>14.53 N</dd>
+<dt>平均衝量</dt><dd>26.2156 N·s</dd>
+<dt>曾受載</dt><dd>6/7</dd>
+<dt>完成者平均確認時間</dt><dd>1.35 s</dd>
+</dl></article><article class="p9">
+<div class="row"><b>Phase 9</b><small>194,000 步</small></div>
+<p><strong>7/7</strong> 首次完成</p>
+<dl>
+<dt>末五拍保持</dt><dd>7/7</dd>
+<dt>平均末拍誤差</dt><dd>1.72 mm</dd>
+<dt>平均峰力</dt><dd>1.48 N</dd>
+<dt>平均衝量</dt><dd>0.0096 N·s</dd>
+<dt>曾受載</dt><dd>5/7</dd>
+<dt>完成者平均確認時間</dt><dd>1.66 s</dd>
+</dl></article><article class="A">
+<div class="row"><b>Phase 14A</b><small>475,000 步</small></div>
+<p><strong>7/7</strong> 首次完成</p>
+<dl>
+<dt>末五拍保持</dt><dd>7/7</dd>
+<dt>平均末拍誤差</dt><dd>3.25 mm</dd>
+<dt>平均峰力</dt><dd>0.14 N</dd>
+<dt>平均衝量</dt><dd>0.0122 N·s</dd>
+<dt>曾受載</dt><dd>3/7</dd>
+<dt>完成者平均確認時間</dt><dd>1.70 s</dd>
+</dl></article>
+</div>
+
+<div class="contrast">
+<h3>補償在哪些起點有幫助？</h3>
+
+<p><b>PD 未完成的 4 個起點</b>　Phase 9 完成 4 個，14A 完成 4 個。末拍誤差、峰力與衝量同時低於 PD 的分別有 4、4 個。</p>
+
+
+<p><b>PD 已完成的 3 個起點</b>　末拍比 PD 更準的起點，Phase 9 有 0 個，14A 有 0 個。</p>
+
+<p class="note">這是依 PD 結果事後分組的同起點比較。不能用來預測新起點是否需要補償。</p>
+</div>
+</div>
+<div class="row metrics"><h3>各起點的表現</h3><label>查看指標 <select id="metric">
+<option value="completed">首次完成率</option><option value="held">末五拍保持率</option>
+<option value="error_mm">末拍誤差 · mm</option><option value="depth_mm">插入深度 · mm</option>
+<option value="peak_N">側塊峰力 · N</option><option value="normal_impulse_Ns">衝量 · N·s</option>
+<option value="contact_s">受載時間 · s</option><option value="shift_mm">最大側移 · mm</option>
+<option value="tilt_deg">最大傾角 · °</option></select></label></div>
+<table><thead><tr><th>起點</th><th class="pd">PD only</th><th class="p9">Phase 9</th><th class="A">Phase 14A</th></tr></thead>
+<tbody id="grid"></tbody></table>
+<p class="note" id="meaning"></p>
+
+<details><summary>+40° 同一時刻受力，為何一回成功、一回失敗？</summary>
+<p>比較內插起點的兩回 PD。首次側載都在 0.652 s，之後一回迅速卸載，另一回持續受力。只看有沒有碰到，無法判斷能否插入。</p>
+<table><thead><tr><th>評估種子</th><th>起點 X</th><th>累計受載</th><th>末拍插深</th><th>首次完成</th></tr></thead>
+<tbody><tr><th>1006</th><td>24.235 mm</td><td>0.042 s</td><td>19.53 mm</td><td>第 28 拍</td></tr><tr><th>1010</th><td>24.778 mm</td><td>4.348 s</td><td>1.16 mm</td><td>未完成</td></tr></tbody></table>
+<p class="note">兩回實測 X 相差約 0.54 mm。這是事後挑出的反例，準備時的姿態等條件也有差異，無法把成敗單獨歸因於 X。下載配對 CSV 可查這兩個種子與其餘八回。</p></details>
+
+<details><summary>如何計分與解讀接觸力</summary>
+<p>雙指指尖同時量到正法向力，積木底面中心位於側塊間，插深 ≥15 mm，三維中心誤差 ≤5 mm，兩側各自傾角 ≤5°、平面漂移 ≤5 mm。連續五拍全過的第五拍記為首次確認，另看第 96–100 拍是否全過。每次評估都完整執行五秒。</p>
+<p>每 2 ms 量測一次。峰力取全回合左右側中最大的法向力，衝量累計兩側法向力的時間積分。任一側受載即計入時長，兩側同時受載也只算一次。無載計零。低峰力仍可能伴隨較大衝量。</p></details>
+</section>
+
+<section id="training"><div class="row"><h2>最佳快照與訓練終點不同</h2><span class="kicker">SEED 3 · 500K</span></div>
+<p>Phase 9 第 6 組完成後繼續收集，14A 在首次完成時結束訓練回合。兩者都沒有額外成功獎勵。每千步用相同七角評估，圖上每點平均十輪，排除初始化。</p>
+<img src="training_curves.png" alt="兩組訓練各五十個區間的首次完成率與平均回報">
+<table><thead><tr><th>策略</th><th>Best</th><th>Final 完成</th><th>Final 保持</th><th>全完成輪數</th></tr></thead><tbody>
+<tr><th>Phase 9</th><td>194k</td><td>4/7</td><td>4/7</td><td>63/500</td></tr><tr><th>Phase 14A</th><td>475k</td><td>1/7</td><td>0/7</td><td>6/500</td></tr>
+</tbody></table>
+<p class="note">Best 由七角首次完成數、末五拍保持數、平均原回報與較早步數排序。Final 固定在 500k。單次訓練的連續快照彼此相關，不能視為獨立訓練。</p></section>
+
+<section id="data"><h2>驗證範圍與原始數字</h2>
+<p>Independent Reimplementation · 模擬重建，全程發送閉爪指令。角度決定夾爪起始位置，兩側塊起初直立。
+評估種子 1001–1010 只改變準備目標 X（±1 mm）。已見角度用於選模，內插角度曾用於先前研究，這次檢查的是局部穩健性。</p>
+<div class="bar downloads"><a href="evaluation.csv" download>配對逐回合 CSV</a>
+<a href="nominal.csv" download>零擾動 CSV</a><a href="summary.csv" download>分區與逐角 CSV</a>
+<a href="verification.json" download>驗收紀錄 JSON</a>
+<a href="../pretrained/panels.csv" download>選模資料 CSV</a><a href="../pretrained/manifest.json" download>模型清單 JSON</a></div></section>
+<footer>Residual Reinforcement Learning for Contact-Rich Robotic Assembly · Evan Yuan</footer>
+</main>
+<script>
+const reports=[{"angle_deg": null, "completed": 3, "completed_7mm": 3, "confirmation_s": 1.35, "contact_s": 2.511714285714286, "depth_mm": 8.63813638967251, "error_mm": 11.703004134346276, "held": 3, "held_7mm": 3, "loaded": 6, "model": "pd", "n": 7, "normal_impulse_Ns": 26.21555395343873, "peak_N": 14.52718869971413, "return_sum": -1.600843051673221, "shift_mm": 0.3786610581608433, "split": "nominal", "tilt_deg": 0.36254804679656766}, {"angle_deg": -55, "completed": 0, "completed_7mm": 0, "confirmation_s": null, "contact_s": 4.44, "depth_mm": -1.8563504521978968, "error_mm": 18.50333112574121, "held": 0, "held_7mm": 0, "loaded": 1, "model": "pd", "n": 1, "normal_impulse_Ns": 29.681805285981, "peak_N": 19.658168302092854, "return_sum": -2.310093560867834, "shift_mm": 0.49247969692196697, "split": "nominal", "tilt_deg": 0.8456358541151106}, {"angle_deg": null, "completed": 7, "completed_7mm": 7, "confirmation_s": 1.6642857142857141, "contact_s": 0.04485714285714286, "depth_mm": 21.192518972277362, "error_mm": 1.7218237497585525, "held": 7, "held_7mm": 7, "loaded": 5, "model": "p9", "n": 7, "normal_impulse_Ns": 0.009569234231393485, "peak_N": 1.4788021232851774, "return_sum": -0.8780365981733393, "shift_mm": 0.38977832949033353, "split": "nominal", "tilt_deg": 0.7139755412731272}, {"angle_deg": -55, "completed": 1, "completed_7mm": 1, "confirmation_s": 2.0, "contact_s": 0.054, "depth_mm": 21.127195750889392, "error_mm": 1.7027331261557386, "held": 1, "held_7mm": 1, "loaded": 1, "model": "p9", "n": 1, "normal_impulse_Ns": 0.026412047388121494, "peak_N": 9.173236201943835, "return_sum": -1.0925637535300108, "shift_mm": 0.40918028999138595, "split": "nominal", "tilt_deg": 0.7247550831852438}, {"angle_deg": null, "completed": 7, "completed_7mm": 7, "confirmation_s": 1.7, "contact_s": 0.09257142857142857, "depth_mm": 22.155438199216377, "error_mm": 3.2476170290066446, "held": 7, "held_7mm": 7, "loaded": 3, "model": "A", "n": 7, "normal_impulse_Ns": 0.01216679293574903, "peak_N": 0.14311290193391718, "return_sum": -1.0095402179164146, "shift_mm": 0.5334643999251505, "split": "nominal", "tilt_deg": 1.0183070496510258}, {"angle_deg": -55, "completed": 1, "completed_7mm": 1, "confirmation_s": 2.0, "contact_s": 0.352, "depth_mm": 22.04853150586439, "error_mm": 2.993462996117056, "held": 1, "held_7mm": 1, "loaded": 1, "model": "A", "n": 1, "normal_impulse_Ns": 0.04277355760038066, "peak_N": 0.38860680746741355, "return_sum": -1.092382890918144, "shift_mm": 2.0999724493137886, "split": "nominal", "tilt_deg": 4.137900884614166}, {"angle_deg": -45, "completed": 0, "completed_7mm": 0, "confirmation_s": null, "contact_s": 4.438, "depth_mm": 2.291345034051151, "error_mm": 15.512944364395837, "held": 0, "held_7mm": 0, "loaded": 1, "model": "pd", "n": 1, "normal_impulse_Ns": 35.41716239325173, "peak_N": 17.763158160910987, "return_sum": -1.8980941858983473, "shift_mm": 0.8131823133755671, "split": "nominal", "tilt_deg": 0.5040368875056356}, {"angle_deg": -45, "completed": 1, "completed_7mm": 1, "confirmation_s": 1.85, "contact_s": 0.07, "depth_mm": 20.7764403283468, "error_mm": 1.784144195948644, "held": 1, "held_7mm": 1, "loaded": 1, "model": "p9", "n": 1, "normal_impulse_Ns": 0.011270154088923361, "peak_N": 0.2558678671410146, "return_sum": -0.9315914507392873, "shift_mm": 0.3776498726996245, "split": "nominal", "tilt_deg": 0.6827241970810922}, {"angle_deg": -45, "completed": 1, "completed_7mm": 1, "confirmation_s": 1.7, "contact_s": 0.28200000000000003, "depth_mm": 22.014662601231414, "error_mm": 2.888061699677828, "held": 1, "held_7mm": 1, "loaded": 1, "model": "A", "n": 1, "normal_impulse_Ns": 0.040763543758074325, "peak_N": 0.43459724612981776, "return_sum": -0.925219117503175, "shift_mm": 1.5291899676325031, "split": "nominal", "tilt_deg": 2.971100967860236}, {"angle_deg": -30, "completed": 1, "completed_7mm": 1, "confirmation_s": 1.35, "contact_s": 0.022, "depth_mm": 19.42078689540139, "error_mm": 1.4644239926333358, "held": 1, "held_7mm": 1, "loaded": 1, "model": "pd", "n": 1, "normal_impulse_Ns": 0.21064125826071678, "peak_N": 10.75591357324619, "return_sum": -0.6586542109630795, "shift_mm": 0.36255967899649133, "split": "nominal", "tilt_deg": 0.1694290592885569}, {"angle_deg": -30, "completed": 1, "completed_7mm": 1, "confirmation_s": 1.75, "contact_s": 0.012, "depth_mm": 20.380657417774508, "error_mm": 2.081910079127908, "held": 1, "held_7mm": 1, "loaded": 1, "model": "p9", "n": 1, "normal_impulse_Ns": 0.001444157313246536, "peak_N": 0.1780890765214504, "return_sum": -0.8456127169994027, "shift_mm": 0.09358992485021925, "split": "nominal", "tilt_deg": 0.02963615671964055}, {"angle_deg": -30, "completed": 1, "completed_7mm": 1, "confirmation_s": 1.6, "contact_s": 0.014, "depth_mm": 21.685440730622616, "error_mm": 3.121516447880351, "held": 1, "held_7mm": 1, "loaded": 1, "model": "A", "n": 1, "normal_impulse_Ns": 0.0016304491917882211, "peak_N": 0.17858625994018898, "return_sum": -0.871361032058472, "shift_mm": 0.10508838252936105, "split": "nominal", "tilt_deg": 0.003953764896383041}, {"angle_deg": 0, "completed": 1, "completed_7mm": 1, "confirmation_s": 1.35, "contact_s": 0.0, "depth_mm": 19.683095167030594, "error_mm": 0.9173310315116329, "held": 1, "held_7mm": 1, "loaded": 0, "model": "pd", "n": 1, "normal_impulse_Ns": 0.0, "peak_N": 0.0, "return_sum": -0.6156643341546214, "shift_mm": 1.0007415106216802e-13, "split": "nominal", "tilt_deg": 0.0037984325465989935}, {"angle_deg": 0, "completed": 1, "completed_7mm": 1, "confirmation_s": 1.25, "contact_s": 0.0, "depth_mm": 21.368291062679567, "error_mm": 1.5117071442720198, "held": 1, "held_7mm": 1, "loaded": 0, "model": "p9", "n": 1, "normal_impulse_Ns": 0.0, "peak_N": 0.0, "return_sum": -0.6064797068371452, "shift_mm": 1.0007415106216802e-13, "split": "nominal", "tilt_deg": 0.0037984325465989935}, {"angle_deg": 0, "completed": 1, "completed_7mm": 1, "confirmation_s": 1.15, "contact_s": 0.0, "depth_mm": 22.32207052786739, "error_mm": 2.8327724699853927, "held": 1, "held_7mm": 1, "loaded": 0, "model": "A", "n": 1, "normal_impulse_Ns": 0.0, "peak_N": 0.0, "return_sum": -0.6738427651127058, "shift_mm": 1.0007415106216802e-13, "split": "nominal", "tilt_deg": 0.0037984325465989935}, {"angle_deg": 30, "completed": 1, "completed_7mm": 1, "confirmation_s": 1.35, "contact_s": 0.016, "depth_mm": 19.634734583230284, "error_mm": 0.9551636329852045, "held": 1, "held_7mm": 1, "loaded": 1, "model": "pd", "n": 1, "normal_impulse_Ns": 0.12790605130580904, "peak_N": 12.696649296025466, "return_sum": -0.6569460436446266, "shift_mm": 0.2768942129039569, "split": "nominal", "tilt_deg": 0.051424372027714375}, {"angle_deg": 30, "completed": 1, "completed_7mm": 1, "confirmation_s": 1.3, "contact_s": 0.0, "depth_mm": 21.969931759031724, "error_mm": 2.0084072555505124, "held": 1, "held_7mm": 1, "loaded": 0, "model": "p9", "n": 1, "normal_impulse_Ns": 0.0, "peak_N": 0.0, "return_sum": -0.7264274954615753, "shift_mm": 1.0007415106216802e-13, "split": "nominal", "tilt_deg": 0.0037984325465989935}, {"angle_deg": 30, "completed": 1, "completed_7mm": 1, "confirmation_s": 1.6, "contact_s": 0.0, "depth_mm": 22.448548266294942, "error_mm": 3.547049543931094, "held": 1, "held_7mm": 1, "loaded": 0, "model": "A", "n": 1, "normal_impulse_Ns": 0.0, "peak_N": 0.0, "return_sum": -0.9829611557991694, "shift_mm": 1.0007415106216802e-13, "split": "nominal", "tilt_deg": 0.0037984325465989935}, {"angle_deg": 45, "completed": 0, "completed_7mm": 0, "confirmation_s": null, "contact_s": 4.34, "depth_mm": 0.907463775341677, "error_mm": 20.271680822870596, "held": 0, "held_7mm": 0, "loaded": 1, "model": "pd", "n": 1, "normal_impulse_Ns": 57.885457959757396, "peak_N": 20.110451125181985, "return_sum": -2.2889400221408125, "shift_mm": 0.48929367035716, "split": "nominal", "tilt_deg": 0.38326165515833954}, {"angle_deg": 45, "completed": 1, "completed_7mm": 1, "confirmation_s": 1.6, "contact_s": 0.052000000000000005, "depth_mm": 21.575714360545394, "error_mm": 1.6095683436761565, "held": 1, "held_7mm": 1, "loaded": 1, "model": "p9", "n": 1, "normal_impulse_Ns": 0.00870041704583037, "peak_N": 0.3544452219400615, "return_sum": -0.8729507429704522, "shift_mm": 0.47208603984561914, "split": "nominal", "tilt_deg": 0.8760035786815673}, {"angle_deg": 45, "completed": 1, "completed_7mm": 1, "confirmation_s": 1.85, "contact_s": 0.0, "depth_mm": 22.335875718002885, "error_mm": 3.673173677930328, "held": 1, "held_7mm": 1, "loaded": 0, "model": "A", "n": 1, "normal_impulse_Ns": 0.0, "peak_N": 0.0, "return_sum": -1.1622446233213113, "shift_mm": 1.0007415106216802e-13, "split": "nominal", "tilt_deg": 0.0037984325465989935}, {"angle_deg": 55, "completed": 0, "completed_7mm": 0, "confirmation_s": null, "contact_s": 4.3260000000000005, "depth_mm": 0.3858797248503798, "error_mm": 24.296153970286124, "held": 0, "held_7mm": 0, "loaded": 1, "model": "pd", "n": 1, "normal_impulse_Ns": 60.18590472551446, "peak_N": 20.705980440541435, "return_sum": -2.777509004043225, "shift_mm": 0.2162178345706606, "split": "nominal", "tilt_deg": 0.5802500669340174}, {"angle_deg": 55, "completed": 1, "completed_7mm": 1, "confirmation_s": 1.9, "contact_s": 0.126, "depth_mm": 21.149402126674154, "error_mm": 1.3542961035788874, "held": 1, "held_7mm": 1, "loaded": 1, "model": "p9", "n": 1, "normal_impulse_Ns": 0.019157863783632646, "peak_N": 0.38997649544987967, "return_sum": -1.070630320675502, "shift_mm": 1.375942179045286, "split": "nominal", "tilt_deg": 2.677112908151149}, {"angle_deg": 55, "completed": 1, "completed_7mm": 1, "confirmation_s": 2.0, "contact_s": 0.0, "depth_mm": 22.232938044631002, "error_mm": 3.6772823675244624, "held": 1, "held_7mm": 1, "loaded": 0, "model": "A", "n": 1, "normal_impulse_Ns": 0.0, "peak_N": 0.0, "return_sum": -1.3587699407019251, "shift_mm": 1.0007415106216802e-13, "split": "nominal", "tilt_deg": 0.0037984325465989935}, {"angle_deg": null, "completed": 30, "completed_7mm": 30, "confirmation_s": 1.35, "contact_s": 2.5112, "depth_mm": 8.681864891903583, "error_mm": 11.645048030027063, "held": 30, "held_7mm": 30, "loaded": 60, "model": "pd", "n": 70, "normal_impulse_Ns": 26.195739807923985, "peak_N": 14.490498790349127, "return_sum": -1.5968501362487455, "shift_mm": 0.4677773191293951, "split": "seen", "tilt_deg": 0.4005301381289447}, {"angle_deg": -55, "completed": 0, "completed_7mm": 0, "confirmation_s": null, "contact_s": 4.4384, "depth_mm": -1.5837269483644056, "error_mm": 18.286605453290377, "held": 0, "held_7mm": 0, "loaded": 10, "model": "pd", "n": 10, "normal_impulse_Ns": 29.717382829506562, "peak_N": 19.920695551993163, "return_sum": -2.292886471142811, "shift_mm": 0.44773221937329294, "split": "seen", "tilt_deg": 0.7958282256529048}, {"angle_deg": null, "completed": 70, "completed_7mm": 70, "confirmation_s": 1.657857142857143, "contact_s": 0.04208571428571429, "depth_mm": 21.15246228836892, "error_mm": 1.8108797206804457, "held": 70, "held_7mm": 70, "loaded": 50, "model": "p9", "n": 70, "normal_impulse_Ns": 0.009256781692536664, "peak_N": 1.2725880103389662, "return_sum": -0.8854695699851036, "shift_mm": 0.31748380310830376, "split": "seen", "tilt_deg": 0.568702751369011}, {"angle_deg": -55, "completed": 10, "completed_7mm": 10, "confirmation_s": 1.9949999999999999, "contact_s": 0.0568, "depth_mm": 21.06580281210072, "error_mm": 1.7711944470521892, "held": 10, "held_7mm": 10, "loaded": 10, "model": "p9", "n": 10, "normal_impulse_Ns": 0.018851199940877267, "peak_N": 4.25292419014335, "return_sum": -1.0976011813078512, "shift_mm": 0.3723802797681492, "split": "seen", "tilt_deg": 0.654562510824506}, {"angle_deg": null, "completed": 70, "completed_7mm": 70, "confirmation_s": 1.7042857142857144, "contact_s": 0.0792, "depth_mm": 22.149886726735563, "error_mm": 3.2638984921676903, "held": 70, "held_7mm": 70, "loaded": 30, "model": "A", "n": 70, "normal_impulse_Ns": 0.010499450114991718, "peak_N": 0.13132552097967745, "return_sum": -1.0090877528990843, "shift_mm": 0.4651574887172926, "split": "seen", "tilt_deg": 0.8846347360333864}, {"angle_deg": -55, "completed": 10, "completed_7mm": 10, "confirmation_s": 2.005, "contact_s": 0.305, "depth_mm": 22.04845796183613, "error_mm": 3.082413349451934, "held": 10, "held_7mm": 10, "loaded": 10, "model": "A", "n": 10, "normal_impulse_Ns": 0.037173330907679346, "peak_N": 0.36965186427032304, "return_sum": -1.08683556441787, "shift_mm": 1.8046396209686955, "split": "seen", "tilt_deg": 3.5392686068794594}, {"angle_deg": -45, "completed": 0, "completed_7mm": 0, "confirmation_s": null, "contact_s": 4.438, "depth_mm": 2.2806405309747313, "error_mm": 15.477309956643177, "held": 0, "held_7mm": 0, "loaded": 10, "model": "pd", "n": 10, "normal_impulse_Ns": 35.37175228730075, "peak_N": 18.162318779751466, "return_sum": -1.8959707842325435, "shift_mm": 0.9150408121422373, "split": "seen", "tilt_deg": 0.5026793519335022}, {"angle_deg": -45, "completed": 10, "completed_7mm": 10, "confirmation_s": 1.89, "contact_s": 0.051000000000000004, "depth_mm": 20.672119009672276, "error_mm": 1.981000498113275, "held": 10, "held_7mm": 10, "loaded": 10, "model": "p9", "n": 10, "normal_impulse_Ns": 0.008016962152977203, "peak_N": 0.24776204904373716, "return_sum": -0.9569389675997618, "shift_mm": 0.24065383467985849, "split": "seen", "tilt_deg": 0.42252679883661415}, {"angle_deg": -45, "completed": 10, "completed_7mm": 10, "confirmation_s": 1.7600000000000002, "contact_s": 0.2358, "depth_mm": 21.997645498011543, "error_mm": 2.904518257686761, "held": 10, "held_7mm": 10, "loaded": 10, "model": "A", "n": 10, "normal_impulse_Ns": 0.03482864117512609, "peak_N": 0.3921466617892819, "return_sum": -0.9252007342450913, "shift_mm": 1.3599212091884574, "split": "seen", "tilt_deg": 2.6288574362412236}, {"angle_deg": -30, "completed": 10, "completed_7mm": 10, "confirmation_s": 1.35, "contact_s": 0.023399999999999997, "depth_mm": 19.42672212319043, "error_mm": 1.443866677921989, "held": 10, "held_7mm": 10, "loaded": 10, "model": "pd", "n": 10, "normal_impulse_Ns": 0.20792951030887136, "peak_N": 10.878322961717222, "return_sum": -0.6570632895998048, "shift_mm": 0.4205400165631229, "split": "seen", "tilt_deg": 0.24827806556236087}, {"angle_deg": -30, "completed": 10, "completed_7mm": 10, "confirmation_s": 1.7149999999999999, "contact_s": 0.0194, "depth_mm": 20.278536445509154, "error_mm": 2.341748079832753, "held": 10, "held_7mm": 10, "loaded": 10, "model": "p9", "n": 10, "normal_impulse_Ns": 0.0023630966265819993, "peak_N": 0.16488669907987988, "return_sum": -0.8595518968376703, "shift_mm": 0.09087162334223664, "split": "seen", "tilt_deg": 0.03801669217994204}, {"angle_deg": -30, "completed": 10, "completed_7mm": 10, "confirmation_s": 1.575, "contact_s": 0.013600000000000001, "depth_mm": 21.684018188486366, "error_mm": 3.12450296154397, "held": 10, "held_7mm": 10, "loaded": 10, "model": "A", "n": 10, "normal_impulse_Ns": 0.0014941787221365904, "peak_N": 0.15748012079813728, "return_sum": -0.868219909553213, "shift_mm": 0.09154159086349524, "split": "seen", "tilt_deg": 0.009123378926625363}, {"angle_deg": 0, "completed": 10, "completed_7mm": 10, "confirmation_s": 1.35, "contact_s": 0.0, "depth_mm": 19.656582659577438, "error_mm": 0.9657672340585155, "held": 10, "held_7mm": 10, "loaded": 0, "model": "pd", "n": 10, "normal_impulse_Ns": 0.0, "peak_N": 0.0, "return_sum": -0.6196444016585851, "shift_mm": 1.0007415106216801e-13, "split": "seen", "tilt_deg": 0.0037984325465989935}, {"angle_deg": 0, "completed": 10, "completed_7mm": 10, "confirmation_s": 1.25, "contact_s": 0.0, "depth_mm": 21.358451076001916, "error_mm": 1.5424320422282927, "held": 10, "held_7mm": 10, "loaded": 0, "model": "p9", "n": 10, "normal_impulse_Ns": 0.0, "peak_N": 0.0, "return_sum": -0.6078807086750171, "shift_mm": 1.0007415106216801e-13, "split": "seen", "tilt_deg": 0.0037984325465989935}, {"angle_deg": 0, "completed": 10, "completed_7mm": 10, "confirmation_s": 1.16, "contact_s": 0.0, "depth_mm": 22.302423429285255, "error_mm": 2.8309031442767125, "held": 10, "held_7mm": 10, "loaded": 0, "model": "A", "n": 10, "normal_impulse_Ns": 0.0, "peak_N": 0.0, "return_sum": -0.6738623225316561, "shift_mm": 1.0007415106216801e-13, "split": "seen", "tilt_deg": 0.0037984325465989935}, {"angle_deg": 30, "completed": 10, "completed_7mm": 10, "confirmation_s": 1.35, "contact_s": 0.0142, "depth_mm": 19.620484195077303, "error_mm": 0.9622325914081664, "held": 10, "held_7mm": 10, "loaded": 10, "model": "pd", "n": 10, "normal_impulse_Ns": 0.14281624844932753, "peak_N": 12.571248170436979, "return_sum": -0.6590289514561374, "shift_mm": 0.4341491451279393, "split": "seen", "tilt_deg": 0.28355838718015686}, {"angle_deg": 30, "completed": 10, "completed_7mm": 10, "confirmation_s": 1.3, "contact_s": 0.0, "depth_mm": 21.968007824506753, "error_mm": 2.005089486770432, "held": 10, "held_7mm": 10, "loaded": 0, "model": "p9", "n": 10, "normal_impulse_Ns": 0.0, "peak_N": 0.0, "return_sum": -0.7282134865282577, "shift_mm": 1.0007415106216801e-13, "split": "seen", "tilt_deg": 0.0037984325465989935}, {"angle_deg": 30, "completed": 10, "completed_7mm": 10, "confirmation_s": 1.6, "contact_s": 0.0, "depth_mm": 22.448068797159458, "error_mm": 3.5564893348445112, "held": 10, "held_7mm": 10, "loaded": 0, "model": "A", "n": 10, "normal_impulse_Ns": 0.0, "peak_N": 0.0, "return_sum": -0.9876300190386612, "shift_mm": 1.0007415106216801e-13, "split": "seen", "tilt_deg": 0.0037984325465989935}, {"angle_deg": 45, "completed": 0, "completed_7mm": 0, "confirmation_s": null, "contact_s": 4.3392, "depth_mm": 0.9753068577915913, "error_mm": 20.086359246764655, "held": 0, "held_7mm": 0, "loaded": 10, "model": "pd", "n": 10, "normal_impulse_Ns": 57.88406875544174, "peak_N": 20.522130118390955, "return_sum": -2.275340311578295, "shift_mm": 0.7783659631383675, "split": "seen", "tilt_deg": 0.35504759165625327}, {"angle_deg": 45, "completed": 10, "completed_7mm": 10, "confirmation_s": 1.6300000000000001, "contact_s": 0.0558, "depth_mm": 21.58039652745125, "error_mm": 1.6113849893515808, "held": 10, "held_7mm": 10, "loaded": 10, "model": "p9", "n": 10, "normal_impulse_Ns": 0.009347245820064144, "peak_N": 0.359079288646844, "return_sum": -0.8737190323472193, "shift_mm": 0.3693290019687179, "split": "seen", "tilt_deg": 0.6664730229737446}, {"angle_deg": 45, "completed": 10, "completed_7mm": 10, "confirmation_s": 1.825, "contact_s": 0.0, "depth_mm": 22.335579257069206, "error_mm": 3.6715113460706847, "held": 10, "held_7mm": 10, "loaded": 0, "model": "A", "n": 10, "normal_impulse_Ns": 0.0, "peak_N": 0.0, "return_sum": -1.1623606680180325, "shift_mm": 1.0007415106216801e-13, "split": "seen", "tilt_deg": 0.0037984325465989935}, {"angle_deg": 55, "completed": 0, "completed_7mm": 0, "confirmation_s": null, "contact_s": 4.325200000000001, "depth_mm": 0.39704482507798566, "error_mm": 24.293195050102554, "held": 0, "held_7mm": 0, "loaded": 10, "model": "pd", "n": 10, "normal_impulse_Ns": 60.04622902446063, "peak_N": 19.378775950154107, "return_sum": -2.7780167440730414, "shift_mm": 0.2786130775607055, "split": "seen", "tilt_deg": 0.6145209123708362}, {"angle_deg": 55, "completed": 10, "completed_7mm": 10, "confirmation_s": 1.825, "contact_s": 0.1116, "depth_mm": 21.14392232334037, "error_mm": 1.4233085014145963, "held": 10, "held_7mm": 10, "loaded": 10, "model": "p9", "n": 10, "normal_impulse_Ns": 0.026218967307256043, "peak_N": 3.8834638454589525, "return_sum": -1.0743817165999485, "shift_mm": 1.149151881998964, "split": "seen", "tilt_deg": 2.1917433696750726}, {"angle_deg": 55, "completed": 10, "completed_7mm": 10, "confirmation_s": 2.005, "contact_s": 0.0, "depth_mm": 22.233013955300972, "error_mm": 3.676951051299259, "held": 10, "held_7mm": 10, "loaded": 0, "model": "A", "n": 10, "normal_impulse_Ns": 0.0, "peak_N": 0.0, "return_sum": -1.3595050524890655, "shift_mm": 1.0007415106216801e-13, "split": "seen", "tilt_deg": 0.0037984325465989935}, {"angle_deg": null, "completed": 23, "completed_7mm": 23, "confirmation_s": 1.3304347826086957, "contact_s": 2.693033333333333, "depth_mm": 8.747150531545026, "error_mm": 11.23321573295134, "held": 23, "held_7mm": 23, "loaded": 40, "model": "pd", "n": 60, "normal_impulse_Ns": 27.754007628724796, "peak_N": 12.528096767913752, "return_sum": -1.5522573467259342, "shift_mm": 1.1079729381240162, "split": "interpolation", "tilt_deg": 0.7603774480538549}, {"angle_deg": -50, "completed": 0, "completed_7mm": 0, "confirmation_s": null, "contact_s": 4.442, "depth_mm": 0.7660790250377469, "error_mm": 16.34185393186963, "held": 0, "held_7mm": 0, "loaded": 10, "model": "pd", "n": 10, "normal_impulse_Ns": 34.001987219320434, "peak_N": 18.827985737194794, "return_sum": -2.0223013033298116, "shift_mm": 0.3281178722471068, "split": "interpolation", "tilt_deg": 0.6710381976119104}, {"angle_deg": null, "completed": 60, "completed_7mm": 60, "confirmation_s": 1.5983333333333332, "contact_s": 0.03543333333333333, "depth_mm": 21.133997593259803, "error_mm": 1.9002061569449646, "held": 60, "held_7mm": 60, "loaded": 30, "model": "p9", "n": 60, "normal_impulse_Ns": 0.006156461203701461, "peak_N": 0.27497801738005057, "return_sum": -0.8530845636124059, "shift_mm": 0.21909842650289185, "split": "interpolation", "tilt_deg": 0.4053997078658416}, {"angle_deg": -50, "completed": 10, "completed_7mm": 10, "confirmation_s": 1.94, "contact_s": 0.046200000000000005, "depth_mm": 20.783986336451743, "error_mm": 1.9658933358255233, "held": 10, "held_7mm": 10, "loaded": 10, "model": "p9", "n": 10, "normal_impulse_Ns": 0.009436360576529135, "peak_N": 1.0502446239092327, "return_sum": -1.0406313235894094, "shift_mm": 0.20458147195452264, "split": "interpolation", "tilt_deg": 0.34994841323426745}, {"angle_deg": null, "completed": 60, "completed_7mm": 60, "confirmation_s": 1.6350000000000002, "contact_s": 0.08086666666666667, "depth_mm": 22.158641872340127, "error_mm": 3.2057562861438877, "held": 60, "held_7mm": 60, "loaded": 20, "model": "A", "n": 60, "normal_impulse_Ns": 0.011376318631311824, "peak_N": 0.13160768877460416, "return_sum": -0.9545927765354124, "shift_mm": 0.4147642936127946, "split": "interpolation", "tilt_deg": 0.8107997629114265}, {"angle_deg": -50, "completed": 10, "completed_7mm": 10, "confirmation_s": 1.8699999999999999, "contact_s": 0.2868, "depth_mm": 22.01034208789274, "error_mm": 3.0028351383726903, "held": 10, "held_7mm": 10, "loaded": 10, "model": "A", "n": 10, "normal_impulse_Ns": 0.039855013733063126, "peak_N": 0.39988382089240726, "return_sum": -1.0075120203377748, "shift_mm": 1.6553904950408138, "split": "interpolation", "tilt_deg": 3.2501916283550663}, {"angle_deg": -40, "completed": 0, "completed_7mm": 0, "confirmation_s": null, "contact_s": 4.331, "depth_mm": 5.048823184482176, "error_mm": 13.466798718222247, "held": 0, "held_7mm": 0, "loaded": 10, "model": "pd", "n": 10, "normal_impulse_Ns": 33.30504452107904, "peak_N": 17.8115917144761, "return_sum": -1.8381496857452415, "shift_mm": 4.380513135459295, "split": "interpolation", "tilt_deg": 2.6098639696215824}, {"angle_deg": -40, "completed": 10, "completed_7mm": 10, "confirmation_s": 1.8399999999999999, "contact_s": 0.0412, "depth_mm": 20.508451416135177, "error_mm": 2.101155650996554, "held": 10, "held_7mm": 10, "loaded": 10, "model": "p9", "n": 10, "normal_impulse_Ns": 0.0062448969115445115, "peak_N": 0.2144416283961385, "return_sum": -0.9186263441308229, "shift_mm": 0.13452701422613955, "split": "interpolation", "tilt_deg": 0.21462690787947608}, {"angle_deg": -40, "completed": 10, "completed_7mm": 10, "confirmation_s": 1.685, "contact_s": 0.1984, "depth_mm": 21.890402510626927, "error_mm": 2.978754728450583, "held": 10, "held_7mm": 10, "loaded": 10, "model": "A", "n": 10, "normal_impulse_Ns": 0.028402898054807814, "peak_N": 0.3897623117552177, "return_sum": -0.8973284518771475, "shift_mm": 0.8331952666355533, "split": "interpolation", "tilt_deg": 1.5994132189270966}, {"angle_deg": -15, "completed": 10, "completed_7mm": 10, "confirmation_s": 1.3, "contact_s": 0.0, "depth_mm": 19.754497465842668, "error_mm": 0.8208811175287838, "held": 10, "held_7mm": 10, "loaded": 0, "model": "pd", "n": 10, "normal_impulse_Ns": 0.0, "peak_N": 0.0, "return_sum": -0.6003173450696413, "shift_mm": 1.0007415106216801e-13, "split": "interpolation", "tilt_deg": 0.0037984325465989935}, {"angle_deg": -15, "completed": 10, "completed_7mm": 10, "confirmation_s": 1.4300000000000002, "contact_s": 0.0, "depth_mm": 20.317313129979663, "error_mm": 1.9156335900560486, "held": 10, "held_7mm": 10, "loaded": 0, "model": "p9", "n": 10, "normal_impulse_Ns": 0.0, "peak_N": 0.0, "return_sum": -0.7209374718418443, "shift_mm": 1.0007415106216801e-13, "split": "interpolation", "tilt_deg": 0.0037984325465989935}, {"angle_deg": -15, "completed": 10, "completed_7mm": 10, "confirmation_s": 1.26, "contact_s": 0.0, "depth_mm": 21.976671150253168, "error_mm": 2.741106835696521, "held": 10, "held_7mm": 10, "loaded": 0, "model": "A", "n": 10, "normal_impulse_Ns": 0.0, "peak_N": 0.0, "return_sum": -0.7028060568899368, "shift_mm": 1.0007415106216801e-13, "split": "interpolation", "tilt_deg": 0.0037984325465989935}, {"angle_deg": 15, "completed": 10, "completed_7mm": 10, "confirmation_s": 1.35, "contact_s": 0.0, "depth_mm": 19.525247430035044, "error_mm": 1.2246907287741782, "held": 10, "held_7mm": 10, "loaded": 0, "model": "pd", "n": 10, "normal_impulse_Ns": 0.0, "peak_N": 0.0, "return_sum": -0.64958076977779, "shift_mm": 1.0007415106216801e-13, "split": "interpolation", "tilt_deg": 0.0037984325465989935}, {"angle_deg": 15, "completed": 10, "completed_7mm": 10, "confirmation_s": 1.2449999999999999, "contact_s": 0.0, "depth_mm": 21.98485780762859, "error_mm": 2.058170824017643, "held": 10, "held_7mm": 10, "loaded": 0, "model": "p9", "n": 10, "normal_impulse_Ns": 0.0, "peak_N": 0.0, "return_sum": -0.6600764253493967, "shift_mm": 1.0007415106216801e-13, "split": "interpolation", "tilt_deg": 0.0037984325465989935}, {"angle_deg": 15, "completed": 10, "completed_7mm": 10, "confirmation_s": 1.325, "contact_s": 0.0, "depth_mm": 22.414218804040853, "error_mm": 3.182595745044111, "held": 10, "held_7mm": 10, "loaded": 0, "model": "A", "n": 10, "normal_impulse_Ns": 0.0, "peak_N": 0.0, "return_sum": -0.7714126308017136, "shift_mm": 1.0007415106216801e-13, "split": "interpolation", "tilt_deg": 0.0037984325465989935}, {"angle_deg": 40, "completed": 3, "completed_7mm": 3, "confirmation_s": 1.3666666666666667, "contact_s": 3.0542, "depth_mm": 6.687323157691239, "error_mm": 13.999413255243658, "held": 3, "held_7mm": 3, "loaded": 10, "model": "pd", "n": 10, "normal_impulse_Ns": 40.534375275031834, "peak_N": 19.093133452869434, "return_sum": -1.7516001463426272, "shift_mm": 1.5204088029638483, "split": "interpolation", "tilt_deg": 0.8122175891819847}, {"angle_deg": 40, "completed": 10, "completed_7mm": 10, "confirmation_s": 1.4, "contact_s": 0.0, "depth_mm": 21.85519958310076, "error_mm": 1.8665847227701182, "held": 10, "held_7mm": 10, "loaded": 0, "model": "p9", "n": 10, "normal_impulse_Ns": 0.0, "peak_N": 0.0, "return_sum": -0.7923742438789902, "shift_mm": 1.0007415106216801e-13, "split": "interpolation", "tilt_deg": 0.0037984325465989935}, {"angle_deg": 40, "completed": 10, "completed_7mm": 10, "confirmation_s": 1.75, "contact_s": 0.0, "depth_mm": 22.371602999747353, "error_mm": 3.638214521945831, "held": 10, "held_7mm": 10, "loaded": 0, "model": "A", "n": 10, "normal_impulse_Ns": 0.0, "peak_N": 0.0, "return_sum": -1.0950331650708631, "shift_mm": 1.0007415106216801e-13, "split": "interpolation", "tilt_deg": 0.0037984325465989935}, {"angle_deg": 50, "completed": 0, "completed_7mm": 0, "confirmation_s": null, "contact_s": 4.331, "depth_mm": 0.7009329261812858, "error_mm": 21.545656646069535, "held": 0, "held_7mm": 0, "loaded": 10, "model": "pd", "n": 10, "normal_impulse_Ns": 58.68263875691747, "peak_N": 19.435869702942178, "return_sum": -2.4515948300904937, "shift_mm": 0.4187978180736468, "split": "interpolation", "tilt_deg": 0.4615480668144533}, {"angle_deg": 50, "completed": 10, "completed_7mm": 10, "confirmation_s": 1.735, "contact_s": 0.1252, "depth_mm": 21.35417728626289, "error_mm": 1.4937988180039006, "held": 10, "held_7mm": 10, "loaded": 10, "model": "p9", "n": 10, "normal_impulse_Ns": 0.02125750973413513, "peak_N": 0.3851818519749324, "return_sum": -0.9858615728839719, "shift_mm": 0.9754820728363887, "split": "interpolation", "tilt_deg": 1.856427628441509}, {"angle_deg": 50, "completed": 10, "completed_7mm": 10, "confirmation_s": 1.92, "contact_s": 0.0, "depth_mm": 22.28861368147972, "error_mm": 3.691030747353591, "held": 10, "held_7mm": 10, "loaded": 0, "model": "A", "n": 10, "normal_impulse_Ns": 0.0, "peak_N": 0.0, "return_sum": -1.2534643342350387, "shift_mm": 1.0007415106216801e-13, "split": "interpolation", "tilt_deg": 0.0037984325465989935}], nominal=[{"actual_x_mm": -42.881169823317286, "angle_deg": -55, "confirmation_5mm": null, "confirmation_7mm": null, "contact_s": 4.44, "contacts_hash": "6549e1fa4662bd711cc472119d9b4e6fab34f53d73d8cfe01ccc510ac860b5ee", "delta_x_mm": 0.0, "depth_mm": -1.8563504521978968, "error_mm": 18.50333112574121, "eval_seed": 0, "failure_reasons": "off_target|outside|shallow", "first_contact_s": 0.5579999999999385, "first_loss": null, "held_5mm": false, "held_7mm": false, "model": "pd", "normal_impulse_Ns": 29.681805285981, "peak_N": 19.658168302092854, "return_sum": -2.310093560867834, "shift_mm": 0.49247969692196697, "split": "nominal", "start_hash": "b0e81f365f6fcb260b6303e69a29f45c5c1db60a8084dacfc8e04fba9c1a4531", "step": null, "target_x_mm": -42.844440202263435, "tilt_deg": 0.8456358541151106, "trace_hash": "eecda23b12c1e38b79103115b1b83653bbd057833a1398488e3b97823e73fad0"}, {"actual_x_mm": -42.881169823317286, "angle_deg": -55, "confirmation_5mm": 40, "confirmation_7mm": 39, "contact_s": 0.054, "contacts_hash": "ea84009f1f06f10787d9f612924f09bb467905f1fbedb897233f50ef95b435e5", "delta_x_mm": 0.0, "depth_mm": 21.127195750889392, "error_mm": 1.7027331261557386, "eval_seed": 0, "failure_reasons": "", "first_contact_s": 1.1759999999998705, "first_loss": null, "held_5mm": true, "held_7mm": true, "model": "p9", "normal_impulse_Ns": 0.026412047388121494, "peak_N": 9.173236201943835, "return_sum": -1.0925637535300108, "shift_mm": 0.40918028999138595, "split": "nominal", "start_hash": "b0e81f365f6fcb260b6303e69a29f45c5c1db60a8084dacfc8e04fba9c1a4531", "step": 194000, "target_x_mm": -42.844440202263435, "tilt_deg": 0.7247550831852438, "trace_hash": "4805f34384639f5936d3e720b955234c48e227a598e4daea761f671517996e5f"}, {"actual_x_mm": -42.881169823317286, "angle_deg": -55, "confirmation_5mm": 40, "confirmation_7mm": 38, "contact_s": 0.352, "contacts_hash": "7bdaf8160999fbe7c9163e8261e43c9dc64da35ce2fc2068e431e8814e9e0242", "delta_x_mm": 0.0, "depth_mm": 22.04853150586439, "error_mm": 2.993462996117056, "eval_seed": 0, "failure_reasons": "", "first_contact_s": 1.0219999999998874, "first_loss": null, "held_5mm": true, "held_7mm": true, "model": "A", "normal_impulse_Ns": 0.04277355760038066, "peak_N": 0.38860680746741355, "return_sum": -1.092382890918144, "shift_mm": 2.0999724493137886, "split": "nominal", "start_hash": "b0e81f365f6fcb260b6303e69a29f45c5c1db60a8084dacfc8e04fba9c1a4531", "step": 475000, "target_x_mm": -42.844440202263435, "tilt_deg": 4.137900884614166, "trace_hash": "7ba4ac33062611a882591a4b1fb8fbef014c895f62ca78e69f8211c911f75252"}, {"actual_x_mm": -29.853799139071864, "angle_deg": -45, "confirmation_5mm": null, "confirmation_7mm": null, "contact_s": 4.438, "contacts_hash": "f739479b1cb25528a9e6ec5c9b7ab7bda8e493211d736270e0ec0682d83b8c03", "delta_x_mm": 0.0, "depth_mm": 2.291345034051151, "error_mm": 15.512944364395837, "eval_seed": 0, "failure_reasons": "off_target|shallow", "first_contact_s": 0.5619999999999381, "first_loss": null, "held_5mm": false, "held_7mm": false, "model": "pd", "normal_impulse_Ns": 35.41716239325173, "peak_N": 17.763158160910987, "return_sum": -1.8980941858983473, "shift_mm": 0.8131823133755671, "split": "nominal", "start_hash": "2a4482186a62b555e2832c04e8a90ebddc11924497293ca2c2f18a1ca393be2c", "step": null, "target_x_mm": -29.999999999999996, "tilt_deg": 0.5040368875056356, "trace_hash": "8183643c3c5343c879115bedcaa88139dab63f8ede369e9a62e49ed628bbad4b"}, {"actual_x_mm": -29.853799139071864, "angle_deg": -45, "confirmation_5mm": 37, "confirmation_7mm": 36, "contact_s": 0.07, "contacts_hash": "bdeecd678b443d5966ebf3431d0add8230953d7b0f89c183ac7b1d46905cc5c7", "delta_x_mm": 0.0, "depth_mm": 20.7764403283468, "error_mm": 1.784144195948644, "eval_seed": 0, "failure_reasons": "", "first_contact_s": 1.0679999999998824, "first_loss": null, "held_5mm": true, "held_7mm": true, "model": "p9", "normal_impulse_Ns": 0.011270154088923361, "peak_N": 0.2558678671410146, "return_sum": -0.9315914507392873, "shift_mm": 0.3776498726996245, "split": "nominal", "start_hash": "2a4482186a62b555e2832c04e8a90ebddc11924497293ca2c2f18a1ca393be2c", "step": 194000, "target_x_mm": -29.999999999999996, "tilt_deg": 0.6827241970810922, "trace_hash": "bf063837d066916b8d8ca05c19cb69239a6d7e1417414bf971b3ba5c11200a3d"}, {"actual_x_mm": -29.853799139071864, "angle_deg": -45, "confirmation_5mm": 34, "confirmation_7mm": 30, "contact_s": 0.28200000000000003, "contacts_hash": "e4226a2f0a2adb8b4628b7bdba83f2771616bf1d7b7f778b671ecaa78487c8c0", "delta_x_mm": 0.0, "depth_mm": 22.014662601231414, "error_mm": 2.888061699677828, "eval_seed": 0, "failure_reasons": "", "first_contact_s": 0.9359999999998969, "first_loss": null, "held_5mm": true, "held_7mm": true, "model": "A", "normal_impulse_Ns": 0.040763543758074325, "peak_N": 0.43459724612981776, "return_sum": -0.925219117503175, "shift_mm": 1.5291899676325031, "split": "nominal", "start_hash": "2a4482186a62b555e2832c04e8a90ebddc11924497293ca2c2f18a1ca393be2c", "step": 475000, "target_x_mm": -29.999999999999996, "tilt_deg": 2.971100967860236, "trace_hash": "534f7f856e57811b0b6121b2107369d3c7c55095f60a309b5e007a872b7197c3"}, {"actual_x_mm": -16.993408118602822, "angle_deg": -30, "confirmation_5mm": 27, "confirmation_7mm": 27, "contact_s": 0.022, "contacts_hash": "1cb19f92222a8e6da67d61558c917e503e4f1a2cbcc8bcd9d4193cd8d82c737a", "delta_x_mm": 0.0, "depth_mm": 19.42078689540139, "error_mm": 1.4644239926333358, "eval_seed": 0, "failure_reasons": "", "first_contact_s": 0.5979999999999341, "first_loss": null, "held_5mm": true, "held_7mm": true, "model": "pd", "normal_impulse_Ns": 0.21064125826071678, "peak_N": 10.75591357324619, "return_sum": -0.6586542109630795, "shift_mm": 0.36255967899649133, "split": "nominal", "start_hash": "d70cb64cabc39bbd4c7c71eaf397433b1b87275f190339757283d860fe5ef1cb", "step": null, "target_x_mm": -17.32050807568877, "tilt_deg": 0.1694290592885569, "trace_hash": "8e986e49e381e366f44763ea09955ea3996b415ec0308ab014dcdb38b972714c"}, {"actual_x_mm": -16.993408118602822, "angle_deg": -30, "confirmation_5mm": 35, "confirmation_7mm": 34, "contact_s": 0.012, "contacts_hash": "f740dd8c3da382d5e1ab13eeea76f9b06012548e409173139c8caa5a2d5579e0", "delta_x_mm": 0.0, "depth_mm": 20.380657417774508, "error_mm": 2.081910079127908, "eval_seed": 0, "failure_reasons": "", "first_contact_s": 1.0679999999998824, "first_loss": null, "held_5mm": true, "held_7mm": true, "model": "p9", "normal_impulse_Ns": 0.001444157313246536, "peak_N": 0.1780890765214504, "return_sum": -0.8456127169994027, "shift_mm": 0.09358992485021925, "split": "nominal", "start_hash": "d70cb64cabc39bbd4c7c71eaf397433b1b87275f190339757283d860fe5ef1cb", "step": 194000, "target_x_mm": -17.32050807568877, "tilt_deg": 0.02963615671964055, "trace_hash": "36b20fe38bc472e1f89a1412e15781a6b285b32dfd1317bde8ab623ea05ff1b6"}, {"actual_x_mm": -16.993408118602822, "angle_deg": -30, "confirmation_5mm": 32, "confirmation_7mm": 30, "contact_s": 0.014, "contacts_hash": "d90016e824910f92e024e32dba5f3ac30781c2f87b68f90939ff96e9bca5fce0", "delta_x_mm": 0.0, "depth_mm": 21.685440730622616, "error_mm": 3.121516447880351, "eval_seed": 0, "failure_reasons": "", "first_contact_s": 1.0119999999998885, "first_loss": null, "held_5mm": true, "held_7mm": true, "model": "A", "normal_impulse_Ns": 0.0016304491917882211, "peak_N": 0.17858625994018898, "return_sum": -0.871361032058472, "shift_mm": 0.10508838252936105, "split": "nominal", "start_hash": "d70cb64cabc39bbd4c7c71eaf397433b1b87275f190339757283d860fe5ef1cb", "step": 475000, "target_x_mm": -17.32050807568877, "tilt_deg": 0.003953764896383041, "trace_hash": "daf5d6e372f3ec9cac04ef2636635156821d27373d1bc8ceda8a1e606cb9f099"}, {"actual_x_mm": -0.0912265542937496, "angle_deg": 0, "confirmation_5mm": 27, "confirmation_7mm": 27, "contact_s": 0.0, "contacts_hash": "a89ba9e59ec76503eecaeb54d9dc9f4e98142d1e8bea1ef12bb7cfc899378956", "delta_x_mm": 0.0, "depth_mm": 19.683095167030594, "error_mm": 0.9173310315116329, "eval_seed": 0, "failure_reasons": "", "first_contact_s": null, "first_loss": null, "held_5mm": true, "held_7mm": true, "model": "pd", "normal_impulse_Ns": 0.0, "peak_N": 0.0, "return_sum": -0.6156643341546214, "shift_mm": 1.0007415106216802e-13, "split": "nominal", "start_hash": "39b760aded6a5bb403b891cf814997870a9f69fdf3b86525d4c800176bf8b46a", "step": null, "target_x_mm": 0.0, "tilt_deg": 0.0037984325465989935, "trace_hash": "97f52f263abfa0f60473878ed07ec3b1640d267fb0c6aab7ffef49cd3b58ef3c"}, {"actual_x_mm": -0.0912265542937496, "angle_deg": 0, "confirmation_5mm": 25, "confirmation_7mm": 25, "contact_s": 0.0, "contacts_hash": "ebd2fccaeb2a7cdbdc6a40de1a3f30b7dfcfd14657dcb67242b590233685a2d6", "delta_x_mm": 0.0, "depth_mm": 21.368291062679567, "error_mm": 1.5117071442720198, "eval_seed": 0, "failure_reasons": "", "first_contact_s": null, "first_loss": null, "held_5mm": true, "held_7mm": true, "model": "p9", "normal_impulse_Ns": 0.0, "peak_N": 0.0, "return_sum": -0.6064797068371452, "shift_mm": 1.0007415106216802e-13, "split": "nominal", "start_hash": "39b760aded6a5bb403b891cf814997870a9f69fdf3b86525d4c800176bf8b46a", "step": 194000, "target_x_mm": 0.0, "tilt_deg": 0.0037984325465989935, "trace_hash": "66ccad38a21e2a31523c51679b1da4f2c3bfe1d3466a7350e34a3879658e694f"}, {"actual_x_mm": -0.0912265542937496, "angle_deg": 0, "confirmation_5mm": 23, "confirmation_7mm": 23, "contact_s": 0.0, "contacts_hash": "deda1a383e7079bd05801c4e4c1741dae3b192d596c579f8e3e2fdd2c0ffeeaa", "delta_x_mm": 0.0, "depth_mm": 22.32207052786739, "error_mm": 2.8327724699853927, "eval_seed": 0, "failure_reasons": "", "first_contact_s": null, "first_loss": null, "held_5mm": true, "held_7mm": true, "model": "A", "normal_impulse_Ns": 0.0, "peak_N": 0.0, "return_sum": -0.6738427651127058, "shift_mm": 1.0007415106216802e-13, "split": "nominal", "start_hash": "39b760aded6a5bb403b891cf814997870a9f69fdf3b86525d4c800176bf8b46a", "step": 475000, "target_x_mm": 0.0, "tilt_deg": 0.0037984325465989935, "trace_hash": "836ac59c51721361ec9cb11d724cc79c0189fcc169605dbd8e9f821c63551018"}, {"actual_x_mm": 16.756662437092103, "angle_deg": 30, "confirmation_5mm": 27, "confirmation_7mm": 27, "contact_s": 0.016, "contacts_hash": "1488fca379cd292c5f75fe49bd25513989805e39c0754bfc8850bd5fc1c7d3cb", "delta_x_mm": 0.0, "depth_mm": 19.634734583230284, "error_mm": 0.9551636329852045, "eval_seed": 0, "failure_reasons": "", "first_contact_s": 0.6799999999999251, "first_loss": null, "held_5mm": true, "held_7mm": true, "model": "pd", "normal_impulse_Ns": 0.12790605130580904, "peak_N": 12.696649296025466, "return_sum": -0.6569460436446266, "shift_mm": 0.2768942129039569, "split": "nominal", "start_hash": "89d68ebbca49e63d13b11f749cd32c8b71d033638d49ffcf3356e28d520c82e8", "step": null, "target_x_mm": 17.32050807568877, "tilt_deg": 0.051424372027714375, "trace_hash": "d5af1e850d1b5968960e1c0513d24ae51e557b168a97e9c8cc45e3f39c35e354"}, {"actual_x_mm": 16.756662437092103, "angle_deg": 30, "confirmation_5mm": 26, "confirmation_7mm": 26, "contact_s": 0.0, "contacts_hash": "c9ca9d2dd8bf74e207e6b3009cf2a465250078ea6c0b62ebe52be5af04138f3e", "delta_x_mm": 0.0, "depth_mm": 21.969931759031724, "error_mm": 2.0084072555505124, "eval_seed": 0, "failure_reasons": "", "first_contact_s": null, "first_loss": null, "held_5mm": true, "held_7mm": true, "model": "p9", "normal_impulse_Ns": 0.0, "peak_N": 0.0, "return_sum": -0.7264274954615753, "shift_mm": 1.0007415106216802e-13, "split": "nominal", "start_hash": "89d68ebbca49e63d13b11f749cd32c8b71d033638d49ffcf3356e28d520c82e8", "step": 194000, "target_x_mm": 17.32050807568877, "tilt_deg": 0.0037984325465989935, "trace_hash": "9212724feedd33b0f7d0259654bd6bdefef8b11d11900975c6d51d14b5cb0fba"}, {"actual_x_mm": 16.756662437092103, "angle_deg": 30, "confirmation_5mm": 32, "confirmation_7mm": 31, "contact_s": 0.0, "contacts_hash": "24f8b6aae74bbad2ec0fb8b016286eb2916bdd9feb1336e814960d2e4e50d421", "delta_x_mm": 0.0, "depth_mm": 22.448548266294942, "error_mm": 3.547049543931094, "eval_seed": 0, "failure_reasons": "", "first_contact_s": null, "first_loss": null, "held_5mm": true, "held_7mm": true, "model": "A", "normal_impulse_Ns": 0.0, "peak_N": 0.0, "return_sum": -0.9829611557991694, "shift_mm": 1.0007415106216802e-13, "split": "nominal", "start_hash": "89d68ebbca49e63d13b11f749cd32c8b71d033638d49ffcf3356e28d520c82e8", "step": 475000, "target_x_mm": 17.32050807568877, "tilt_deg": 0.0037984325465989935, "trace_hash": "d62309cc6a60c11d334ba92f00deb47fc3189fc046a4a6d87f4b7f7f25ddac9e"}, {"actual_x_mm": 29.650768489285134, "angle_deg": 45, "confirmation_5mm": null, "confirmation_7mm": null, "contact_s": 4.34, "contacts_hash": "d8db2b4dcf33c350e663b85ac60846d213983b5ff603c1d1e629fddf14ca5982", "delta_x_mm": 0.0, "depth_mm": 0.907463775341677, "error_mm": 20.271680822870596, "eval_seed": 0, "failure_reasons": "off_target|shallow", "first_contact_s": 0.6599999999999273, "first_loss": null, "held_5mm": false, "held_7mm": false, "model": "pd", "normal_impulse_Ns": 57.885457959757396, "peak_N": 20.110451125181985, "return_sum": -2.2889400221408125, "shift_mm": 0.48929367035716, "split": "nominal", "start_hash": "7a400279a44013196c6503339dc0ad7ea200495afc4bbcde3646f51098397a66", "step": null, "target_x_mm": 29.999999999999996, "tilt_deg": 0.38326165515833954, "trace_hash": "123f5204ecd1bac08ceb108d3d90a5a668a15a42f2085717cf2adff5927e9b3b"}, {"actual_x_mm": 29.650768489285134, "angle_deg": 45, "confirmation_5mm": 32, "confirmation_7mm": 31, "contact_s": 0.052000000000000005, "contacts_hash": "3cc7c2f7f001140294a4f40e2c551878cc148f38cfbf329345ec1d654ceffd2d", "delta_x_mm": 0.0, "depth_mm": 21.575714360545394, "error_mm": 1.6095683436761565, "eval_seed": 0, "failure_reasons": "", "first_contact_s": 0.9959999999998903, "first_loss": null, "held_5mm": true, "held_7mm": true, "model": "p9", "normal_impulse_Ns": 0.00870041704583037, "peak_N": 0.3544452219400615, "return_sum": -0.8729507429704522, "shift_mm": 0.47208603984561914, "split": "nominal", "start_hash": "7a400279a44013196c6503339dc0ad7ea200495afc4bbcde3646f51098397a66", "step": 194000, "target_x_mm": 29.999999999999996, "tilt_deg": 0.8760035786815673, "trace_hash": "305bf40371a4c1301ecc11c2b241f6f3be16ab35a3fcd260eb1f700608fe0dd2"}, {"actual_x_mm": 29.650768489285134, "angle_deg": 45, "confirmation_5mm": 37, "confirmation_7mm": 35, "contact_s": 0.0, "contacts_hash": "52da7ca0e12cdc82e3c48938aab15df27e557c758f65d2ccc90c6b8463a7c41e", "delta_x_mm": 0.0, "depth_mm": 22.335875718002885, "error_mm": 3.673173677930328, "eval_seed": 0, "failure_reasons": "", "first_contact_s": null, "first_loss": null, "held_5mm": true, "held_7mm": true, "model": "A", "normal_impulse_Ns": 0.0, "peak_N": 0.0, "return_sum": -1.1622446233213113, "shift_mm": 1.0007415106216802e-13, "split": "nominal", "start_hash": "7a400279a44013196c6503339dc0ad7ea200495afc4bbcde3646f51098397a66", "step": 475000, "target_x_mm": 29.999999999999996, "tilt_deg": 0.0037984325465989935, "trace_hash": "61e5507de908b752b0dae6e60e6da78475ec5b764df3f1d82f80f2c65d8b9343"}, {"actual_x_mm": 42.728766976531354, "angle_deg": 55, "confirmation_5mm": null, "confirmation_7mm": null, "contact_s": 4.3260000000000005, "contacts_hash": "e5c3e4e273d03bd625455607d8d88d0acc12cd1f3b6fd665ed34c92887fd0388", "delta_x_mm": 0.0, "depth_mm": 0.3858797248503798, "error_mm": 24.296153970286124, "eval_seed": 0, "failure_reasons": "off_target|outside|shallow", "first_contact_s": 0.6739999999999258, "first_loss": null, "held_5mm": false, "held_7mm": false, "model": "pd", "normal_impulse_Ns": 60.18590472551446, "peak_N": 20.705980440541435, "return_sum": -2.777509004043225, "shift_mm": 0.2162178345706606, "split": "nominal", "start_hash": "d49e3ceb950aba3e554d19eb17d1312509011f1f729790ca56e05e9bf2dd254b", "step": null, "target_x_mm": 42.844440202263435, "tilt_deg": 0.5802500669340174, "trace_hash": "efab677b5923718fa9add11a5283ab5d8137aa009be9fe9bee1e522b84056bef"}, {"actual_x_mm": 42.728766976531354, "angle_deg": 55, "confirmation_5mm": 38, "confirmation_7mm": 37, "contact_s": 0.126, "contacts_hash": "4a228742452dba67cbd58cf5a2e5766d838bacd2e5b5c3075ea27e9a050bc2d8", "delta_x_mm": 0.0, "depth_mm": 21.149402126674154, "error_mm": 1.3542961035788874, "eval_seed": 0, "failure_reasons": "", "first_contact_s": 1.043999999999885, "first_loss": null, "held_5mm": true, "held_7mm": true, "model": "p9", "normal_impulse_Ns": 0.019157863783632646, "peak_N": 0.38997649544987967, "return_sum": -1.070630320675502, "shift_mm": 1.375942179045286, "split": "nominal", "start_hash": "d49e3ceb950aba3e554d19eb17d1312509011f1f729790ca56e05e9bf2dd254b", "step": 194000, "target_x_mm": 42.844440202263435, "tilt_deg": 2.677112908151149, "trace_hash": "fdd3e56b76f80f11d8108b86dfc73e14a48887fac2921d614fd41a4cfec26651"}, {"actual_x_mm": 42.728766976531354, "angle_deg": 55, "confirmation_5mm": 40, "confirmation_7mm": 39, "contact_s": 0.0, "contacts_hash": "15c5b22944dba009709cc82c45c9852b130b34c2046a8812b1d5bf7bba4d08dc", "delta_x_mm": 0.0, "depth_mm": 22.232938044631002, "error_mm": 3.6772823675244624, "eval_seed": 0, "failure_reasons": "", "first_contact_s": null, "first_loss": null, "held_5mm": true, "held_7mm": true, "model": "A", "normal_impulse_Ns": 0.0, "peak_N": 0.0, "return_sum": -1.3587699407019251, "shift_mm": 1.0007415106216802e-13, "split": "nominal", "start_hash": "d49e3ceb950aba3e554d19eb17d1312509011f1f729790ca56e05e9bf2dd254b", "step": 475000, "target_x_mm": 42.844440202263435, "tilt_deg": 0.0037984325465989935, "trace_hash": "06d9c6f527ad5c21e02f11e6b2ba20a3b4a0d4b65ef8aeb1b5821e3b3f345668"}], names={"A": "Phase 14A", "p9": "Phase 9", "pd": "PD only"};
+"use strict";
+const $ = id => document.getElementById(id);
+const angleLabel = a => (a > 0 ? "+" : "") + a + "°";
+const buttons = (id, key, value) => {
+  for (const el of $(id).querySelectorAll("button")) el.setAttribute("aria-pressed", el.dataset[key] === String(value));
+};
+let split = document.querySelector("[data-split]").dataset.split;
+function draw() {
+  const metric = $("metric").value;
+  buttons("splits", "split", split);
+  for (const el of document.querySelectorAll("[data-group]")) el.hidden = el.dataset.group !== split;
+  const rows = reports.filter(r => r.split === split && r.angle_deg !== null);
+  const rate = ["completed", "held"].includes(metric);
+  const scale = rate ? 1 : Math.max(1e-9, ...rows.map(r => Math.abs(r[metric])));
+  const angles = [...new Set(rows.map(r => r.angle_deg))].sort((a,b) => a-b);
+  $("grid").replaceChildren();
+  for (const a of angles) {
+    const row = $("grid").insertRow();
+    const th = document.createElement("th");
+    th.scope = "row";
+    th.textContent = angleLabel(a);
+    row.append(th);
+    for (const r of rows.filter(t => t.angle_deg === a)) {
+      const cell = row.insertCell();
+      cell.className = r.model;
+      const x = rate ? r[metric]/r.n : r[metric];
+      const bar = document.createElement("span");
+      bar.style.width = (96*Math.abs(x)/scale) + "%";
+      const value = document.createElement("b");
+      value.textContent = rate ? Math.round(100*x) + "% · " + r[metric] + "/" + r.n :
+        x.toFixed(metric === "normal_impulse_Ns" ? 4 : metric === "contact_s" ? 3 : 2);
+      cell.append(bar, value);
+    }
+  }
+  $("meaning").textContent = rate ? "每格列出比例與成功次數。色條滿格代表 100%。" :
+    "每格是該起點的回合平均，包含失敗和零受載。色條按本表最大絕對值等比例顯示。";
+}
+$("splits").addEventListener("click", e => {
+  if (e.target.dataset.split) { split = e.target.dataset.split; draw(); }
+});
+$("metric").addEventListener("change", draw);
+draw();
+if ($("player")) {
+  const video = $("player");
+  const speed = () => { video.playbackRate = Number($("speed").value); };
+  function show(a) {
+    buttons("clips", "angle", a);
+    $("angle").textContent = angleLabel(a);
+    const code = a === 0 ? "000" : (a < 0 ? "neg" : "pos") + Math.abs(a);
+    const file = "videos/angle_" + code + ".mp4";
+    if (video.getAttribute("src") !== file) {
+      video.removeAttribute("poster");
+      video.src = file;
+      video.load();
+    }
+    $("outcome").replaceChildren();
+    for (const t of nominal.filter(r => r.angle_deg === a)) {
+      const box = document.createElement("article");
+      box.className = t.model;
+      const heading = document.createElement("div");
+      heading.className = "row";
+      const title = document.createElement("b");
+      title.textContent = names[t.model];
+      const score = document.createElement("small");
+      score.textContent = t.confirmation_5mm === null ? "未完成" :
+        "第 " + t.confirmation_5mm + " 拍完成" + (t.held_5mm ? " · 保持" : " · 失守");
+      const values = document.createElement("p");
+      for (const text of [t.error_mm.toFixed(2) + " mm", t.peak_N.toFixed(2) + " N"]) {
+        const value = document.createElement("span");
+        value.textContent = text;
+        values.append(value);
+      }
+      heading.append(title, score);
+      box.append(heading, values);
+      $("outcome").append(box);
+    }
+  }
+  $("clips").addEventListener("click", e => {
+    if (e.target.dataset.angle !== undefined) show(Number(e.target.dataset.angle));
+  });
+  $("speed").addEventListener("change", speed);
+  video.addEventListener("loadedmetadata", speed);
+  show(55);
+}
+</script></body></html>

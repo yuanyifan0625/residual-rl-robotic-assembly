@@ -1,0 +1,22 @@
+<mujoco model="Drop and settle">
+  <option timestep="0.002" gravity="0 0 -9.81"/>
+  <visual>
+    <global azimuth="120" elevation="-25"/>
+    <headlight ambient="0.35 0.35 0.35"/>
+  </visual>
+  <statistic center="0 0 0.14" extent="0.64"/>
+  <asset>
+    <texture type="2d" name="grid" builtin="checker" width="256" height="256"
+             rgb1="0.15 0.24 0.31" rgb2="0.22 0.34 0.42"/>
+    <material name="floor" texture="grid" texrepeat="6 6" texuniform="true"/>
+  </asset>
+  <worldbody>
+    <light pos="0.25 -0.25 1" dir="-0.25 0.25 -1"/>
+    <camera name="front" pos="0 -0.9 0.40" xyaxes="1 0 0 0 0.28 0.96" fovy="34"/>
+    <geom name="table" type="plane" size="1 1 0.1" material="floor"/>
+    <body name="block" pos="0 0 0.35">
+      <freejoint/>
+      <geom name="cube" type="box" size="0.04 0.04 0.04" mass="0.1" rgba="1 0.42 0.08 1"/>
+    </body>
+  </worldbody>
+</mujoco>

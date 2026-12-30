@@ -1,0 +1,32 @@
+name: residual-assembly-public
+
+services:
+  # Use this image for the offline unit tests and run.sh jobs.
+  train:
+    image: residual-assembly:public
+    pull_policy: never
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      args:
+        HOST_UID: ${HOST_UID:-1000}
+        HOST_GID: ${HOST_GID:-1000}
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    network_mode: none
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs:
+      - /tmp:rw,exec,size=512m
+    environment:
+      HOME: /tmp
+      NUMBA_CACHE_DIR: /tmp/numba
+      CUDA_VISIBLE_DEVICES: ""
+    volumes:
+      - ./run.sh:/workspace/run.sh:ro
+      - ./configs:/workspace/configs:ro
+      - ./src:/workspace/src:ro
+      - ./tests:/workspace/tests:ro
+      - ./pretrained:/workspace/pretrained:ro
+      - ./results:/workspace/results:ro
+    command: ["python", "-B", "-m", "unittest", "discover", "-s", "tests", "-v"]

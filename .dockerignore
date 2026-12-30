@@ -1,0 +1,6 @@
+# Only environment definitions are sent to the builder.
+**
+!docker/
+!docker/Dockerfile
+!requirements/
+!requirements/*.txt

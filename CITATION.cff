@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this independent implementation, please cite this software and the original papers in README.md."
+title: "Residual Reinforcement Learning for Contact-Rich Robotic Assembly"
+type: software
+version: "1.0.0"
+authors:
+  - family-names: Yuan
+    given-names: Evan
+abstract: "Independent reimplementation of simulated Sawyer block insertion with Cartesian PD control and residual TD3. Compares a fixed controller and two frozen policies on matched starts."
+keywords:
+  - robotics
+  - residual reinforcement learning
+  - TD3
+  - MuJoCo
+  - robosuite
+  - contact-rich manipulation

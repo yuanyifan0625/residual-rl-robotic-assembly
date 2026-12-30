@@ -1,0 +1,4 @@
+# Fixed Cartesian PD controller, SI units.
+kp: 0.5
+kd_s: 0.01
+limit_m: 0.010

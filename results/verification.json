@@ -1,0 +1,32 @@
+{
+  "batch": "20261230T092727212243Z",
+  "archived_batch": "20261230T081453141566Z",
+  "archived_receipt_sha256": "c6a892a7ddfcefc7ac176bb8cf948387bca5d62601fcd7b4a90884caa96bf99d",
+  "matching_archived_traces": 260,
+  "nominal_episodes": 21,
+  "matched_starts": 130,
+  "matched_episodes": 390,
+  "commands": 41100,
+  "physics_samples": 1027500,
+  "files": {
+    "evaluation.csv": "6da7ab6764a99e33e8f03f61374c2404752183bdc252850e6754e6f4601ccd4b",
+    "nominal.csv": "bcad46a2aee1923f4f2ca029101767f11d5bf7a0aecb9aaf5a824048e1a1cb91",
+    "summary.csv": "755908dc41f2e4b403786fe795746c5090a212a4583be395fef5bfbd145e637e"
+  },
+  "plan_sha256": "6406a21af0b975bef4885af418d3fb9fbad4364797dbddac688ad39b2ffc0051",
+  "revision": "d0a864db06baab2891d15a5dcdd3990dd9fac31f",
+  "models": {
+    "p9": {
+      "step": 194000,
+      "sha256": "511b2295010d9e67d2e5ca99667f50747ec69da80d35d0f29aa4dc9e9dd414bc"
+    },
+    "A": {
+      "step": 475000,
+      "sha256": "84f582dfdc36623f567a675e082737c1d7b56acb1c65c6e2472c3270b0e610ea"
+    }
+  },
+  "image": "sha256:7f266f7634a6c1987505f6772ff93cbe783817ae0157b1251068a7925d405c20",
+  "gpu": "NVIDIA GeForce RTX 4070 Ti",
+  "numpy": "1.26.4",
+  "torch": "2.6.0+cu126"
+}

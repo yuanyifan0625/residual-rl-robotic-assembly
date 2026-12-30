@@ -1,0 +1,12 @@
+# Preserve hashes of shipped experiment evidence on all platforms.
+pretrained/*.pt binary
+pretrained/*.csv text eol=lf
+pretrained/*.json text eol=lf
+results/*.csv text eol=lf
+results/*.json text eol=lf
+configs/*.yaml text eol=lf
+configs/sources.csv text eol=lf
+docker/Dockerfile text eol=lf
+requirements/*.txt text eol=lf
+*.sh text eol=lf
+*.mp4 binary

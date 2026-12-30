@@ -1,0 +1,21 @@
+Residual Reinforcement Learning for Contact-Rich Robotic Assembly
+Copyright (c) 2026 Evan Yuan
+
+The MIT license in LICENSE applies to the original software in this project.
+It does not license the model checkpoints or videos. All rights in those
+assets are reserved by their respective owners. This includes pretrained/*.pt and
+results/videos/*.mp4. Availability for inspection as part of
+this submission does not grant a general license to redistribute these assets.
+
+The implementation is independent of the paper authors. Third-party software
+and simulation assets remain subject to their own terms. The Docker build
+fetches them from upstream. See requirements/lock.txt and docker/Dockerfile.
+
+rlkit, ac45a9db24b89d97369bef302487273bcc3e3d84
+https://github.com/rail-berkeley/rlkit/blob/ac45a9db24b89d97369bef302487273bcc3e3d84/LICENSE
+robosuite 1.5.2 (including its third-party asset notices)
+https://github.com/ARISE-Initiative/robosuite/blob/v1.5.2/LICENSE
+MuJoCo 3.3.7
+https://github.com/google-deepmind/mujoco/blob/3.3.7/LICENSE
+PyTorch 2.6.0
+https://github.com/pytorch/pytorch/blob/v2.6.0/LICENSE

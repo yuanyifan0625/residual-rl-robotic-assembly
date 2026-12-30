@@ -1,0 +1,28 @@
+# Insertion experiment. Paths are relative to the project root.
+environment: configs/environment.yaml
+pd: configs/pd.yaml
+mode: residual_td3
+start_angles_deg: [0, -30, 30, -45, 45, -55, 55]
+comparison_deg: 55
+residual_limit_m: 0.005
+
+td3:
+  hidden_sizes: [400, 300]
+  policy_learning_rate: 0.0005
+  qf_learning_rate: 0.001
+  discount: 0.99
+  tau: 0.005
+  policy_and_target_update_period: 2
+  target_policy_noise: 0.2
+  target_policy_noise_clip: 0.5
+  exploration_sigma: 0.1
+  batch_size: 100
+  replay_size: 1000000
+
+run:
+  seed: 3
+  device: cuda:0
+  train_env_steps: 500000
+  collect_before_updates: 2000
+  eval_every_steps: 1000  # Also save inference weights at this interval.
+  check_steps: 128  # Preserved in both formal manifests. The short check uses warm-up + 100.

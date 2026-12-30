@@ -1,0 +1,72 @@
+key,value,unit,P_R_A,source,reason,change
+task,Sawyer 7 DOF with parallel gripper and Cartesian position control,,P,Johannink 1812.03201v2 p3 IV-A,Reconstruct the simulated task,Lift to insertion
+side_dof,X Y slide and Y tilt,,P,Johannink p3 IV-A,Observe sliding and tipping,New
+reward,negative distance minus weighted absolute tilts,m,P,Johannink p3 Eq6,Penalize displacement and tilt,Replaces Lift shaping
+controller,OSC_POSITION with RethinkGripper,,R,robosuite v1.5.2 controllers/config/default/parts/osc_position.json,Retain the verified position interface,Unchanged from Lift
+robot,table 0.8 x 0.8 x 0.05 m and default Sawyer arm initialization except wrist,,R,robosuite v1.5.2 environments/manipulation/lift.py,Same base placement as Lift,Reuse
+insert_mm,16 20 70,mm,A,Project initial hypothesis,Allow a physical grasp and 20 mm insertion,Verify half extents and mass
+side_mm,20 30 55,mm,A,Project initial hypothesis,Standing blocks with measurable tipping,Verify mass after chamfer
+gap_mm,22,mm,A,Project initial hypothesis,3 mm nominal clearance per side,May allow contact-free center
+chamfer_mm,3,mm,A,Project initial hypothesis,Guide entry with real convex collision geometry,Check offset drops
+density_kg_m3,600,kg/m3,A,Project initial hypothesis,Light movable blocks,Verify inertia and reset
+friction,0.6,1,A,Project initial hypothesis,Shared sliding coefficient for blocks and platform,Compare 0.2 isolated drops
+friction_other,0.005 0.0001,m,R,MuJoCo 3.3.7 geom friction defaults,Preserve torsional and rolling settings,No tuning
+contact_time_s,0.006,s,A,Task design,Reduce support penetration while above two physics steps,0.02 to 0.006 with damping ratio 1
+solimp,0.99 0.99 0.001,,A,Task design,Reduce deformation with stiffer contact,Check rest and loaded penetration
+insert_priority,1,,A,Task design,Use block contact parameters at fingers,0 to 1 to reduce finger overlap
+pivot,outer lower edge,,A,Task design,Keep three DOF without burying the outer corner,Replaces proposed center and restricts inward tipping
+clearance_mm,30,mm,A,Project initial hypothesis,Leave space to offset before descent,Nominal before settling
+depth_mm,20,mm,A,Project initial hypothesis,Fixed goal for 50 mm travel,Independent of side motion
+platform_xy_mm,-110.31661 160.29991,mm,A,Measured nominal Sawyer site,Align gap with reset pose,Specific to Sawyer
+platform_width_mm,250,mm,A,Task design,Support small slides on a raised square,Test scripted offsets
+table_z_mm,800,mm,R,robosuite v1.5.2 Lift,Match Sawyer table,Unchanged
+grip_z_mm,1019.25409,mm,A,Measured nominal Sawyer site,Set platform height from reset pose,Check after settling
+grip_offset_mm,22,mm,A,Task design,Keep top below palm and bottom below fingers,Measure displacement in grip frame
+wrist_rad,-1.39627,rad,A,Measured finger axis,Align closing motion with Y,-1.57 to -1.39627
+settle_steps,10,control steps,A,Task design,Allow contact preload before task time,Verify identical resets
+grip,1,normalized,A,Task design,Keep fingers closed at every step,Measure contacts and slip separately
+state,21,float32 values,A,Project observation layout using paper IV-A,World positions and raw wrist-frame wrench,15 to 21
+tilt_cost_m_per_rad,0.05,m/rad,A,Project initial hypothesis,Express tilt penalty in distance units,Verify 0 and -0.015
+clock,0.002 s and 20 Hz,,A,Simulator timing,25 physics steps per action,Check substep count
+seed,3,,A,configs/initial.yaml,Match initialization and sampling across both experiments,Same seed in both runs
+horizon,100,steps,A,Project design,5 seconds of control excluding reset,250 to 100
+kp,0.5,1,A,Fixed feedback,Keep proportional scale from initial design,Check commanded step and overshoot
+kd_s,0.01,s,A,Controller design,Measured velocity opposes motion,Compare 0 and 0.01 before training
+limit_m,0.010,m per axis,A,Project design,Bound large steps while approaching,Test saturation and sign
+pd_orientation,settled site orientation,,A,Project using robosuite 1.5.2 osc.py,Keep reference fixed during contact,Desired orientation with measured XYZ rebased at every step
+pd_sampling,first velocity zero then measured differences,,A,Project design,Prevent reset spike,History updated once per simulation sample
+success,15 depth / 5 distance / 5 tilt / 5 drift,mm mm deg mm,A,Project pre-training thresholds,Require both fingers and bottom center between inner planes at 20 Hz,Check last five steps and first hold separately
+hold_steps,5,control steps,A,Project design,Avoid single-frame success,Report later failure even after a hold
+first_abs_nz,absolute side-local normal Z,1,A,Contact measurement with MuJoCo 3.3.7 contact.frame,Distinguish first loaded point on bevel or top,First loaded point per side in solver order
+approach_preparation,48 move + 32 hold,control steps,A,Fixed preparation,Quintic smoothstep to the target,Exclude preparation from the training budget
+approach_screen,1 mm per axis / 2 deg / 5 mm per s,,A,Project design,Separate starting error from insertion failure,Require bilateral grip and no prior insert-side load during move or hold
+bounded_rule,3 mm deadband / 0.5 gain / 5 mm limit,,A,Project design,Nominal side clearance and Kp with planned actor budget,Add limited X and positive Z outside band after PD clipping
+approach_normal,side to insert,,R,MuJoCo 3.3.7 mjContact.frame,World normal from geom0 to geom1 flipped if necessary,First positive instance in solver order
+mode,residual_td3,,P,Johannink 1812.03201v2 Eq5 and Algorithm 1,Execute sum and store exploratory residual,Use project PD for hand controller
+start_angles_deg,0 -30 30 -45 45 -55 55,deg,A,Study design,Include harder 42.84 mm offsets and retain centered capability,Add ±55 to proposed five and sample uniformly with replacement
+start_sampling,default_rng seed 3,,A,Training protocol,Separate starts from replay and exploration,Log draws and compare actual frequency
+side_rotation_range,0,rad,P,Johannink 1812.03201v2 section V-B,Isolate gripper bearing,Do not randomize side orientation
+comparison_deg,55,deg,A,Example selection,Show the new extreme on one matched example,Score every bearing equally
+residual_limit_m,0.005,m per axis,A,Controller design,Half the PD per-axis cap,Apply once after clipping exploratory action
+device,cuda:0,,A,CUDA training,Use CUDA for TD3,Reject CPU fallback
+hidden_sizes,400 300,units,R,rlkit a69df91506d65583f05b0ea88ba90f98d6610922 examples/td3.py,Reproduce reference widths,Actor input 21 and critic 24
+policy_learning_rate,0.0005,,A,configs/initial.yaml,Lower actor step relative to the rlkit default,0.001 to 0.0005
+qf_learning_rate,0.001,,R,rlkit ac45a9db24b89d97369bef302487273bcc3e3d84 td3.py,Adam critic step,Check both optimizers
+discount,0.99,,R,rlkit ac45a9d td3.py,Bootstrap at external time limits,Mask only true terminal transitions
+tau,0.005,,R,rlkit ac45a9d td3.py,Slow target update,Compare all targets
+policy_and_target_update_period,2,updates,R,rlkit ac45a9d td3.py,Delayed policy,First update index zero
+target_policy_noise,0.2,normalized,R,rlkit ac45a9d td3.py,Target smoothing,Only applied during learning
+target_policy_noise_clip,0.5,normalized,R,rlkit ac45a9d td3.py,Clip target noise,Leave sum unclipped as upstream
+exploration_sigma,0.1,normalized,R,rlkit a69df91 examples/td3.py and ac45a9d gaussian_strategy.py,Gaussian exploration,Log noise before clipping
+batch_size,100,transitions,R,rlkit a69df91 examples/td3.py,Uniform replay sampling,Check torch batch shapes
+replay_size,1000000,transitions,R,rlkit a69df91 examples/td3.py,Retain every trial in initial run,Use rlkit SimpleReplayBuffer
+collect_before_updates,2000,steps,A,configs/initial.yaml,Wait for 2000 transitions before sampling,First update at step 2001
+train_env_steps,500000,steps,A,configs/initial.yaml,Equal training transition budgets,Exclude preparation and evaluation
+eval_every_steps,1000,steps,A,Evaluation protocol,Compare matching starts and save weights,Add step zero and PD
+check_steps,128,steps,A,Formal configuration metadata,Retain the archived field for exact verification,Short jobs use 2100 instead
+short_check_steps,2100,transitions,A,training/config.py,Check 100 optimizer updates after warm-up,Discard the short-run networks
+best_checkpoint,completed then held then return then earliest,,A,evaluation/comparison.py,Rank the seven training starts equally,Report the final step separately
+historical_checkpoint,held then return then earliest,,A,training/run.py,Keep the original logger ranking,Not used to select the public Best
+interpolation_deg,-50 -40 -15 15 40 50,deg,A,configs/paired_evaluation.yaml,Check previously examined intermediate bearings,Excluded from selection
+eval_seeds,1001 to 1010,,A,configs/paired_evaluation.yaml,Pair identical starts across all three controllers,Evaluation only
+x_jitter_mm,1.0,mm,A,configs/paired_evaluation.yaml,Test small shifts at the same bearing,Uniform within one third of nominal side clearance

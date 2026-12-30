@@ -1,0 +1,23 @@
+# Local credentials and machine-specific configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python caches and generated files
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+/build/
+/dist/
+
+# Only the two published inference models belong in version control.
+/runs/
+*.pt
+*.pth
+*.ckpt
+!/pretrained/phase9_194k.pt
+!/pretrained/phase14a_475k.pt

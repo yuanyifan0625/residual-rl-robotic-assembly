@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sawyer 積木插入 | {{ label }}</title>
+<style>{% include "style.css" %}</style>
+</head>
+<body>
+<header><div class="wrap bar"><b>EVAN YUAN <span>/</span> ROBOTICS</b>
+<nav>{% if videos %}<a href="#demo">七角影片</a>{% endif %}<a href="#compare">實驗比較</a>
+{% if training %}<a href="#training">訓練歷程</a>{% endif %}<a href="#data">資料</a></nav></div></header>
+<main class="wrap">
+<div class="hero"><div><p class="kicker">SAWYER &nbsp; / &nbsp; {{ label }}</p>
+<h1>同一起點，三種控制策略</h1>
+<p>固定 PD 帶動機械臂，TD3 學習三軸位置補償。觀察插入精度、側塊受力與完成後的保持。</p></div>
+<div class="stamp">MuJoCo &nbsp;×&nbsp; robosuite<br>20 Hz &nbsp;·&nbsp; 100 拍 &nbsp;·&nbsp; 5 s</div></div>
+{% if match %}<div class="notice">{{ match.identical }}/{{ match.checked }} 回與交付資料逐欄及檔案指紋一致。
+{% if match.differing %}這是新批次，與歷史資料有差異。第一處差異見 verification.json。{% endif %}</div>{% endif %}
+{% if videos %}
+<section id="demo" aria-label="同視角影片">
+<div class="row"><h2>零擾動起點 <em id="angle">+55°</em></h2>
+<a class="link" href="videos/overview.mp4">觀看七角總覽 ↗</a></div>
+<div id="clips" class="bar controls" role="group" aria-label="選擇零擾動起點">
+{% for t in nominal[::3] %}<button type="button" data-angle="{{ t.angle_deg }}" aria-pressed="{{ 'true' if t.angle_deg==55 else 'false' }}">{{ '%+d'|format(t.angle_deg) if t.angle_deg else '0' }}°</button>{% endfor %}
+<span class="spacer"></span><label>播放速度 <select id="speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option selected value="1">1×</option></select></label></div>
+<video id="player" controls playsinline muted preload="auto" poster="comparison.png" src="videos/angle_pos55.mp4" aria-label="左 PD，中 Phase 9，右 Phase 14A">
+<a href="videos/overview.mp4">下載三方對照影片</a></video>
+<div id="outcome" class="columns" aria-live="polite"></div>
+<p class="note">封面為 +55° 末拍。影片顯示當拍側塊峰力，上列為末拍誤差與整回合峰力。七角影片採零擾動，另列於配對統計之外。</p>
+</section>
+{% endif %}
+<section id="compare"><div class="row"><h2>從完成率看插入品質</h2>
+<div id="splits" class="bar controls" role="group" aria-label="驗證分區">
+{% for key in panels %}<button data-split="{{ key }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ splits[key] }}</button>{% endfor %}</div>
+</div>
+{% for key, group in panels.items() %}
+<div data-group="{{ key }}" {% if not loop.first %}hidden{% endif %}>
+<p class="note">{{ {"seen":"七個訓練角度，各十次起點 X 擾動。","interpolation":"六個曾用過的內插角度，各十次起點 X 擾動。","nominal":"七個訓練角度，各一次原始起點。"}[key] }}三方共用 {{ group[0].n }} 個物理初態，分母按策略分開計算。</p>
+<div class="columns scores">
+{% for r in group %}<article class="{{ r.model }}">
+<div class="row"><b>{{ names[r.model] }}</b><small>{{ steps[r.model] }}</small></div>
+<p><strong>{{ r.completed }}/{{ r.n }}</strong> 首次完成</p>
+<dl>
+<dt>末五拍保持</dt><dd>{{ r.held }}/{{ r.n }}</dd>
+<dt>平均末拍誤差</dt><dd>{{ "%.2f"|format(r.error_mm) }} mm</dd>
+<dt>平均峰力</dt><dd>{{ "%.2f"|format(r.peak_N) }} N</dd>
+<dt>平均衝量</dt><dd>{{ "%.4f"|format(r.normal_impulse_Ns) }} N·s</dd>
+<dt>曾受載</dt><dd>{{ r.loaded }}/{{ r.n }}</dd>
+<dt>完成者平均確認時間</dt><dd>{{ "%.2f s"|format(r.confirmation_s) if r.confirmation_s is not none else "—" }}</dd>
+</dl></article>{% endfor %}
+</div>
+{% set diff = paired[key] %}
+<div class="contrast">
+<h3>補償在哪些起點有幫助？</h3>
+{% if diff.n_missed %}
+<p><b>PD 未完成的 {{ diff.n_missed }} 個起點</b>　Phase 9 完成 {{ diff.p9.recovered }} 個，14A 完成 {{ diff.A.recovered }} 個。末拍誤差、峰力與衝量同時低於 PD 的分別有 {{ diff.p9.reduced }}、{{ diff.A.reduced }} 個。</p>
+{% endif %}
+{% if diff.n_completed %}
+<p><b>PD 已完成的 {{ diff.n_completed }} 個起點</b>　末拍比 PD 更準的起點，Phase 9 有 {{ diff.p9.more_precise }} 個，14A 有 {{ diff.A.more_precise }} 個。</p>
+{% endif %}
+<p class="note">這是依 PD 結果事後分組的同起點比較。不能用來預測新起點是否需要補償。</p>
+</div>
+</div>{% endfor %}
+<div class="row metrics"><h3>各起點的表現</h3><label>查看指標 <select id="metric">
+<option value="completed">首次完成率</option><option value="held">末五拍保持率</option>
+<option value="error_mm">末拍誤差 · mm</option><option value="depth_mm">插入深度 · mm</option>
+<option value="peak_N">側塊峰力 · N</option><option value="normal_impulse_Ns">衝量 · N·s</option>
+<option value="contact_s">受載時間 · s</option><option value="shift_mm">最大側移 · mm</option>
+<option value="tilt_deg">最大傾角 · °</option></select></label></div>
+<table><thead><tr><th>起點</th>{% for model in names %}<th class="{{ model }}">{{ names[model] }}</th>{% endfor %}</tr></thead>
+<tbody id="grid"></tbody></table>
+<p class="note" id="meaning"></p>
+{% if examples %}
+<details><summary>+40° 同一時刻受力，為何一回成功、一回失敗？</summary>
+<p>比較內插起點的兩回 PD。首次側載都在 0.652 s，之後一回迅速卸載，另一回持續受力。只看有沒有碰到，無法判斷能否插入。</p>
+<table><thead><tr><th>評估種子</th><th>起點 X</th><th>累計受載</th><th>末拍插深</th><th>首次完成</th></tr></thead>
+<tbody>{% for t in examples %}<tr><th>{{ t.eval_seed }}</th><td>{{ '%.3f'|format(t.actual_x_mm) }} mm</td><td>{{ '%.3f'|format(t.contact_s) }} s</td><td>{{ '%.2f'|format(t.depth_mm) }} mm</td><td>{{ '第 %d 拍'|format(t.confirmation_5mm) if t.confirmation_5mm else '未完成' }}</td></tr>{% endfor %}</tbody></table>
+<p class="note">兩回實測 X 相差約 0.54 mm。這是事後挑出的反例，準備時的姿態等條件也有差異，無法把成敗單獨歸因於 X。下載配對 CSV 可查這兩個種子與其餘八回。</p></details>
+{% endif %}
+<details><summary>如何計分與解讀接觸力</summary>
+<p>雙指指尖同時量到正法向力，積木底面中心位於側塊間，插深 ≥15 mm，三維中心誤差 ≤5 mm，兩側各自傾角 ≤5°、平面漂移 ≤5 mm。連續五拍全過的第五拍記為首次確認，另看第 96–100 拍是否全過。每次評估都完整執行五秒。</p>
+<p>每 2 ms 量測一次。峰力取全回合左右側中最大的法向力，衝量累計兩側法向力的時間積分。任一側受載即計入時長，兩側同時受載也只算一次。無載計零。低峰力仍可能伴隨較大衝量。</p></details>
+</section>
+{% if training %}
+<section id="training"><div class="row"><h2>最佳快照與訓練終點不同</h2><span class="kicker">SEED 3 · 500K</span></div>
+<p>Phase 9 第 6 組完成後繼續收集，14A 在首次完成時結束訓練回合。兩者都沒有額外成功獎勵。每千步用相同七角評估，圖上每點平均十輪，排除初始化。</p>
+<img src="training_curves.png" alt="兩組訓練各五十個區間的首次完成率與平均回報">
+<table><thead><tr><th>策略</th><th>Best</th><th>Final 完成</th><th>Final 保持</th><th>全完成輪數</th></tr></thead><tbody>
+{% for key,r in training.items() %}<tr><th>{{ names[key] }}</th><td>{{ r.best }}k</td><td>{{ r.final }}/7</td><td>{{ r.held }}/7</td><td>{{ r.perfect }}/500</td></tr>{% endfor %}
+</tbody></table>
+<p class="note">Best 由七角首次完成數、末五拍保持數、平均原回報與較早步數排序。Final 固定在 500k。單次訓練的連續快照彼此相關，不能視為獨立訓練。</p></section>
+{% endif %}
+<section id="data"><h2>驗證範圍與原始數字</h2>
+<p>Independent Reimplementation · 模擬重建，全程發送閉爪指令。角度決定夾爪起始位置，兩側塊起初直立。
+{% if 'seen' in panels %}評估種子 1001–1010 只改變準備目標 X（±1 mm）。已見角度用於選模，內插角度曾用於先前研究，這次檢查的是局部穩健性。{% endif %}</p>
+<div class="bar downloads">{% if 'seen' in panels %}<a href="evaluation.csv" download>配對逐回合 CSV</a>{% endif %}
+<a href="nominal.csv" download>零擾動 CSV</a><a href="summary.csv" download>分區與逐角 CSV</a>
+<a href="verification.json" download>驗收紀錄 JSON</a>
+{% if training %}<a href="../pretrained/panels.csv" download>選模資料 CSV</a><a href="../pretrained/manifest.json" download>模型清單 JSON</a>{% endif %}</div></section>
+<footer>Residual Reinforcement Learning for Contact-Rich Robotic Assembly · Evan Yuan</footer>
+</main>
+<script>
+const reports={{ summary|tojson }}, nominal={{ nominal|tojson }}, names={{ names|tojson }};
+{% include "script.js" %}
+</script></body></html>
