@@ -1,4 +1,12 @@
+# Local reference material and working notes
+/ref/
+/docs/*.docx
+/docs/.~lock.*
+
 # Local credentials and machine-specific configuration
+/.aws/
+/.agents/
+/.codex/
 .env
 .env.*
 !.env.example
