@@ -5,7 +5,7 @@
 
 只想看現有結果，請用瀏覽器開啟 [results/index.html](../results/index.html)。保留同層的 `videos/`，不需要安裝模擬器。想了解數據的適用範圍，可讀[實驗條件與反例](assumptions.md)。
 
-以下指令在含有 `run.sh` 的專案根目錄執行。環境需求見 [README](../README.md#reproduce-the-environment)。首次建置需要網路。每次啟動會檢查映像、使用獨立輸出目錄，並在前景執行。若從 ZIP 解壓後無執行權限，將 `./run.sh` 換成 `bash run.sh`。
+以下指令在含有 `run.sh` 的專案根目錄執行。環境需求見 [README](../README.md#reproduce-the-environment)。首次建置需要網路。每次啟動會檢查映像並在前景執行。`setup` 只在終端顯示結果，其餘工作各建一個獨立輸出目錄。若從 ZIP 解壓後無執行權限，將 `./run.sh` 換成 `bash run.sh`。
 
 <a id="entry-points"></a>
 ## 依目的選一條指令

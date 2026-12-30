@@ -6,7 +6,7 @@
 
 這是用 MuJoCo 和 robosuite 獨立重現的[機械臂插入實驗](https://arxiv.org/abs/1812.03201)。比例微分控制器（PD）根據位置誤差和速度，把手臂帶向目標。強化學習演算法 TD3 則學習每一步該往哪個方向修正幾毫米。這個額外的修正量就是「殘差」。
 
-[下載七個起點的對照影片（MP4，45.5 秒）](https://raw.githubusercontent.com/yuanyifan0625/residual-rl-robotic-assembly/main/results/videos/overview.mp4) · [互動報告開啟方式](#watch) · [實驗結果](#results) · [重跑驗證與訓練](#reproduce-the-environment) · [專案架構](#code-and-provenance)
+[七個起點的對照影片（MP4，45.5 秒）](results/videos/overview.mp4) · [互動報告開啟方式](#watch) · [實驗結果](#results) · [重跑驗證與訓練](#reproduce-the-environment) · [專案架構](#code-and-provenance)
 
 [![從 +55° 出發，左側的固定 PD 卡在入口，中央與右側加入 TD3 補償後完成插入。](results/comparison.png)](results/videos/angle_pos55.mp4)
 
@@ -15,7 +15,7 @@
 <a id="watch"></a>
 ## 怎麼看影片和互動報告？
 
-**只看成果，有瀏覽器就夠了。** [下載公開版 ZIP](https://github.com/yuanyifan0625/residual-rl-robotic-assembly/archive/refs/heads/main.zip) → 解壓縮 → 進入 `results` 資料夾 → 雙擊 **`index.html`**。網頁可以離線播放，不需要 Docker、GPU 或重新訓練。
+**只看成果，有瀏覽器就夠了。** 在此頁上方點選 **Code → Download ZIP** → 解壓縮 → 進入 `results` 資料夾 → 雙擊 **`index.html`**。網頁可以離線播放，不需要 Docker、GPU 或重新訓練。
 
 在 GitHub 點 [results/index.html](results/index.html) 會看到原始碼。請保留解壓後的目錄結構，網頁會從旁邊的 `videos/` 資料夾載入影片。
 
@@ -25,10 +25,9 @@
 xdg-open results/index.html
 ```
 
-**第一次用 Git 下載**　在 Ubuntu 桌面執行以下三行。
+**用 Git 下載**　在 GitHub 點選 **Code → HTTPS** 複製網址。在終端輸入 `git clone --depth 1 `，接著貼上網址並按 Enter。下載後執行以下兩行。
 
 ```bash
-git clone --depth 1 https://github.com/yuanyifan0625/residual-rl-robotic-assembly.git
 cd residual-rl-robotic-assembly
 xdg-open results/index.html
 ```
@@ -71,8 +70,8 @@ macOS 可用 `open results/index.html`，Windows PowerShell 可用 `Start-Proces
 誤差與峰力依序列出「訓練角度 ／ 內插角度」，平均包含未完成和零受力的回合。訓練角度是 0°、±30°、±45°、±55°，內插角度是 ±15°、±40°、±50°。
 
 - **完成率**　PD 在訓練角度有 40 個起點未完成，在內插角度有 37 個。兩個模型都能完成這些起點。
-- **定位精度**　在 PD 自己能完成的起點，單用 PD 每次都最準。只比較兩個模型時，Phase 9 在全部 130 個起點都更接近目標。
-- **接觸力**　Phase 14A 的平均峰力較低，但兩側受力隨時間累積的衝量較大。只看最高瞬間受力，會漏掉接觸持續多久的差異。
+- **定位精度**　在 PD 能完成的 53 個起點，PD 的末拍中心誤差逐例最小。兩個模型互比，Phase 9 在全部 130 個起點的末拍中心誤差都小於 Phase 14A。
+- **接觸力**　相較於 Phase 9，Phase 14A 在兩組角度的平均峰力較低，平均法向衝量卻較大。只看受力最高的瞬間，會漏掉接觸持續多久的差異。
 
 **這些結果適用到哪裡？** 兩份模型都從訓練種子 3 選出。訓練角度參與選模，內插角度也曾用於先前實驗。這次驗證的是小幅起點偏移下的表現，還無法推論換一個訓練種子、全新場景或真實機械臂也能達到相同結果。
 
@@ -161,7 +160,7 @@ TD3 的策略網路（Actor）根據 21 維觀測輸出補償。訓練時加入�
 
 正式訓練從全新網路和空的經驗回放緩衝區開始。單組至少預留 8 GiB，兩組至少 18 GiB，另計 Docker 映像。隨附的[兩份模型](pretrained/manifest.json)僅供推論。這次公開版已驗證兩組短測與完整的凍結模型評估，50 萬步結果來自先前訓練。[重現指南、輸出與排錯](docs/reproduction.md#release) · [驗證範圍](docs/reproduction.md#checks)
 
-**查看進度**　啟動後終端會顯示輸出目錄與即時進度。也可以另開終端，進入該次輸出目錄後執行 `tail -f console.log`。
+**查看進度**　`setup` 直接在終端顯示檢查結果。其他指令會顯示輸出目錄與即時進度。也可以另開終端，進入該次輸出目錄後執行 `tail -f console.log`。
 
 <a id="code-and-provenance"></a>
 ## 專案架構與程式入口

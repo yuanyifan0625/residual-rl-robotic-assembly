@@ -76,7 +76,7 @@ def reset_at(env, cfg, angle, out, *, register=False):
 
 
 def episode(env, cfg, pd, correction, *, steps=None, use_pd=True):
-    """Collect a full episode or the last partial segment of the 128-step check."""
+    """Collect one episode, including a partial final episode at the step budget."""
     rows, contacts = rollout(env, pd, cfg.criteria, correction=correction,
                              on_transition=correction.observe, steps=steps, use_pd=use_pd)
     complete = len(rows) == env.horizon or rows[-1]["terminated"]
